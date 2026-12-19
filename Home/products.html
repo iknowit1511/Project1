@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot nhà hàng - Sản phẩm Digicorp Robotics</title>
+  <meta name="description" content="Danh mục robot nhà hàng, robot nhà máy, robot tòa nhà và robot vệ sinh thông minh từ Digicorp Robotics.">
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:title" content="Sản phẩm - Digicorp Robotics">
+  <meta property="og:description" content="Hệ sinh thái robot phục vụ, robot tự hành AMR và robot vệ sinh thông minh cho doanh nghiệp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/images/banners/products-banner.jpg">
+
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+
+  <!-- CSS thuần dùng chung với index.html -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- ==================== HEADER (đồng bộ với index.html, active mục Sản phẩm) ==================== -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="./index.html" class="header__logo" aria-label="Trang chủ Digicorp Robotics">
+        <img src="./assets/images/logo-digicorp.png" alt="Logo Digicorp Digital Life" width="170" height="54" class="header__logo-img">
+      </a>
+
+      <nav class="header__nav" aria-label="Điều hướng chính">
+        <a href="./index.html" class="nav-link">Trang chủ</a>
+        <a href="./index.html#about" class="nav-link">Giới thiệu</a>
+
+        <div class="nav-dropdown">
+          <a href="./products.html" class="nav-link nav-link--active nav-dropdown__toggle" aria-haspopup="true">
+            <span>Sản phẩm</span>
+            <svg class="nav-dropdown__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <div class="nav-dropdown__menu">
+            <label for="cat-restaurant" class="nav-dropdown__item nav-dropdown__label">Robot nhà hàng</label>
+            <label for="cat-factory" class="nav-dropdown__item nav-dropdown__label">Robot nhà máy</label>
+            <label for="cat-building" class="nav-dropdown__item nav-dropdown__label">Robot tòa nhà</label>
+            <label for="cat-cleaning" class="nav-dropdown__item nav-dropdown__label">Robot vệ sinh</label>
+          </div>
+        </div>
+
+        <a href="./index.html#solutions" class="nav-link">Giải pháp</a>
+        <a href="./index.html#why-choose-us" class="nav-link">Dịch vụ</a>
+
+        <div class="nav-dropdown">
+          <a href="./index.html#news" class="nav-link nav-dropdown__toggle" aria-haspopup="true">
+            <span>Tin tức</span>
+            <svg class="nav-dropdown__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <div class="nav-dropdown__menu">
+            <a href="./index.html#news" class="nav-dropdown__item">Tin tức nổi bật</a>
+            <a href="./index.html#news" class="nav-dropdown__item">Ứng dụng robot</a>
+            <a href="./index.html#news" class="nav-dropdown__item">Giải pháp công nghệ</a>
+          </div>
+        </div>
+
+        <a href="#footer" class="nav-link">Liên hệ</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang-switcher" aria-label="Chọn ngôn ngữ">
+          <a href="?lang=vi" class="lang-switcher__link" title="Tiếng Việt">
+            <img src="./assets/images/flag-vi.png" alt="Tiếng Việt" width="30" height="20" class="lang-switcher__img">
+          </a>
+          <a href="?lang=en" class="lang-switcher__link lang-switcher__link--dim" title="English">
+            <img src="./assets/images/flag-en.png" alt="English" width="30" height="20" class="lang-switcher__img">
+          </a>
+        </div>
+
+        <details class="mobile-menu">
+          <summary class="mobile-menu__toggle" aria-label="Mở menu điều hướng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </summary>
+          <nav class="mobile-menu__nav" aria-label="Menu di động">
+            <ul class="mobile-menu__list">
+              <li><a href="./index.html" class="mobile-menu__link">Trang chủ</a></li>
+              <li><a href="./index.html#about" class="mobile-menu__link">Giới thiệu</a></li>
+              <li><a href="./products.html" class="mobile-menu__link mobile-menu__link--active">Sản phẩm</a></li>
+              <li><a href="./index.html#solutions" class="mobile-menu__link">Giải pháp</a></li>
+              <li><a href="./index.html#why-choose-us" class="mobile-menu__link">Dịch vụ</a></li>
+              <li><a href="./index.html#news" class="mobile-menu__link">Tin tức</a></li>
+              <li><a href="#footer" class="mobile-menu__link">Liên hệ</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main id="main-content" class="products-page">
+    <!-- Radio chuyển tab danh mục thuần CSS -->
+    <input type="radio" name="product-cat" id="cat-restaurant" class="sr-only" checked>
+    <input type="radio" name="product-cat" id="cat-factory" class="sr-only">
+    <input type="radio" name="product-cat" id="cat-building" class="sr-only">
+    <input type="radio" name="product-cat" id="cat-cleaning" class="sr-only">
+
+    <!-- 1. BREADCRUMB -->
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Đường dẫn">
+        <a href="./index.html" class="breadcrumb__link">Trang chủ</a>
+        <svg class="breadcrumb__sep" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+        </svg>
+        <a href="./products.html" class="breadcrumb__link">Sản phẩm</a>
+        <svg class="breadcrumb__sep" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+        </svg>
+        <span class="breadcrumb__current" data-cat="restaurant" aria-current="page">Robot nhà hàng</span>
+        <span class="breadcrumb__current" data-cat="factory" aria-current="page">Robot nhà máy</span>
+        <span class="breadcrumb__current" data-cat="building" aria-current="page">Robot tòa nhà</span>
+        <span class="breadcrumb__current" data-cat="cleaning" aria-current="page">Robot vệ sinh</span>
+      </nav>
+    </div>
+
+    <!-- 2. BANNER DANH MỤC (1 ảnh full khung bo góc, không chữ) -->
+    <section class="container" aria-label="Banner sản phẩm">
+      <div class="category-banner">
+        <img
+          src="./assets/images/banners/products-banner.png"
+          alt="Hệ sinh thái robot Digicorp Robotics"
+          class="category-banner__img"
+        >
+      </div>
+    </section>
+
+    <!-- 3. 4 TAB DANH MỤC -->
+    <section class="container" aria-label="Chọn danh mục sản phẩm">
+      <div class="category-tabs">
+        <label for="cat-restaurant" class="category-tab">Robot nhà hàng</label>
+        <label for="cat-factory" class="category-tab">Robot nhà máy</label>
+        <label for="cat-building" class="category-tab">Robot tòa nhà</label>
+        <label for="cat-cleaning" class="category-tab">Robot vệ sinh</label>
+      </div>
+    </section>
+
+    <!-- 4. NỘI DUNG TỪNG DANH MỤC -->
+
+    <!-- === TAB 1: ROBOT NHÀ HÀNG === -->
+    <section class="category-panel" data-cat="restaurant" aria-labelledby="heading-restaurant">
+      <div class="container">
+        <div class="category-intro">
+          <input type="checkbox" id="intro-more-rest" class="sr-only intro-toggle">
+          <h2 class="category-intro__title">Robot nhà hàng thông minh</h2>
+          <p class="category-intro__text">
+            DigiCorp cung cấp các dòng robot nhà hàng thông minh với khả năng hỗ trợ phục vụ, vận chuyển món ăn, đồ uống và hàng hóa trong nhà hàng, khách sạn và các mô hình F&amp;B. Giải pháp robot giúp giảm tải công việc cho nhân viên, tối ưu quy trình vận hành, nâng cao hiệu suất và mang đến trải nghiệm phục vụ hiện đại cho khách hàng. Hệ thống cảm biến và định vị tiên tiến giúp robot di chuyển an toàn trong lối đi hẹp, tránh vật cản linh hoạt và tự động quay về trạm sạc khi hoàn thành nhiệm vụ.
+          </p>
+          <div class="category-intro__action">
+            <label for="intro-more-rest" class="btn btn--primary category-intro__btn">
+              <span class="category-intro__label-more">Xem thêm bài viết</span>
+              <span class="category-intro__label-less">Thu gọn</span>
+              <svg class="btn__icon category-intro__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m0 0l6.75-6.75M12 19.5l-6.75-6.75" />
+              </svg>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="container category-products cat-slider">
+        <h1 id="heading-restaurant" class="category-heading">ROBOT NHÀ HÀNG</h1>
+
+        <!-- Radio trượt slider thuần CSS -->
+        <input type="radio" name="rest-slide" id="rest-slide-1" class="sr-only" checked>
+        <input type="radio" name="rest-slide" id="rest-slide-2" class="sr-only">
+        <input type="radio" name="rest-slide" id="rest-slide-3" class="sr-only">
+
+        <div class="products-wrapper">
+          <div class="products-viewport">
+            <div class="products-track">
+              <!-- Sản phẩm 1 -->
+              <article class="product-card">
+                <a href="#footer" class="product-card__link">
+                  <div class="product-card__media">
+                    <span class="badge">KEENON</span>
+                    <img src="./assets/images/products/t9.png" alt="Robot phục vụ T9" loading="lazy" class="product-card__img">
+                  </div>
+                  <div class="product-card__body">
+                    <h3 class="product-card__title">
+                      <span>Robot phục vụ T9</span>
+                      <span class="product-card__hot">HOT</span>
+                    </h3>
+                    <p class="product-card__desc">Giao hàng đa tầng, phục vụ thông minh</p>
+                  </div>
+                </a>
+              </article>
+
+              <!-- Sản phẩm 2 -->
+              <article class="product-card">
+                <a href="#footer" class="product-card__link">
+                  <div class="product-card__media">
+                    <span class="badge">KEENON</span>
+                    <img src="./assets/images/products/t10.png" alt="Robot phục vụ T10" loading="lazy" class="product-card__img">
+                  </div>
+                  <div class="product-card__body">
+                    <h3 class="product-card__title">
+                      <span>Robot phục vụ T10</span>
+                      <span class="product-card__hot">HOT</span>
+                    </h3>
+                    <p class="product-card__desc">Linh hoạt phục vụ trong mọi môi trường</p>
+                  </div>
+                </a>
+              </article>
+
+              <!-- Sản phẩm 3 -->
+              <article class="product-card">
+                <a href="#footer" class="product-card__link">
+                  <div class="product-card__media">
+                    <span class="badge">KEENON</span>
+                    <img src="./assets/images/products/t11.png" alt="Robot phục vụ T11" loading="lazy" class="product-card__img">
+                  </div>
+                  <div class="product-card__body">
+                    <h3 class="product-card__title">
+                      <span>Robot phục vụ T11</span>
+                      <span class="product-card__hot">HOT</span>
+                    </h3>
+                    <p class="product-card__desc">Nhỏ gọn tiện lợi, phục vụ hiệu quả</p>
+                  </div>
+                </a>
+              </article>
+
+              <!-- Sản phẩm 4 -->
+              <article class="product-card">
+                <a href="#footer" class="product-card__link">
+                  <div class="product-card__media">
+                    <span class="badge">KEENON</span>
+                    <img src="./assets/images/products/s100.png" alt="Robot giao hàng S100" loading="lazy" class="product-card__img">
+                  </div>
+                  <div class="product-card__body">
+                    <h3 class="product-card__title">
+                      <span>Robot giao hàng S100</span>
+                      <span class="product-card__hot">HOT</span>
+                    </h3>
+                    <p class="product-card__desc">Vận chuyển linh hoạt, tối ưu quy trình</p>
+                  </div>
+                </a>
+              </article>
+
+              <!-- Sản phẩm mẫu thứ 5 (thay ảnh & tên thật sau) -->
+              <article class="product-card">
+                <a href="#footer" class="product-card__link">
+                  <div class="product-card__media">
+                    <span class="badge">KEENON</span>
+                    <img src="./assets/images/products/product-5.png" alt="Tên sản phẩm 5" loading="lazy" class="product-card__img">
+                  </div>
+                  <div class="product-card__body">
+                    <h3 class="product-card__title"><span>Tên sản phẩm 5</span></h3>
+                    <p class="product-card__desc">Mô tả ngắn gọn về sản phẩm thứ 5</p>
+                  </div>
+                </a>
+              </article>
+
+              <!-- Sản phẩm mẫu thứ 6 (thay ảnh & tên thật sau) -->
+              <article class="product-card">
+                <a href="#footer" class="product-card__link">
+                  <div class="product-card__media">
+                    <span class="badge">KEENON</span>
+                    <img src="./assets/images/products/product-6.png" alt="Tên sản phẩm 6" loading="lazy" class="product-card__img">
+                  </div>
+                  <div class="product-card__body">
+                    <h3 class="product-card__title"><span>Tên sản phẩm 6</span></h3>
+                    <p class="product-card__desc">Mô tả ngắn gọn về sản phẩm thứ 6</p>
+                  </div>
+                </a>
+              </article>
+            </div>
+          </div>
+
+          <!-- Mũi tên trái / phải (Slide 1 chỉ hiện >, Slide 3 chỉ hiện <) -->
+          <div class="products-arrows">
+            <label for="rest-slide-2" class="products-arrow products-arrow--next arrow-for-1" aria-label="Xem sản phẩm tiếp theo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </label>
+
+            <label for="rest-slide-1" class="products-arrow products-arrow--prev arrow-for-2" aria-label="Xem sản phẩm trước">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </label>
+            <label for="rest-slide-3" class="products-arrow products-arrow--next arrow-for-2" aria-label="Xem sản phẩm tiếp theo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </label>
+
+            <label for="rest-slide-2" class="products-arrow products-arrow--prev arrow-for-3" aria-label="Xem sản phẩm trước">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === TAB 2: ROBOT NHÀ MÁY === -->
+    <section class="category-panel" data-cat="factory" aria-labelledby="heading-factory">
+      <div class="container">
+        <div class="category-intro">
+          <input type="checkbox" id="intro-more-factory" class="sr-only intro-toggle">
+          <h2 class="category-intro__title">Robot nhà máy thông minh</h2>
+          <p class="category-intro__text">
+            DigiCorp cung cấp các dòng robot tự hành AMR, AGV giúp tự động hóa quá trình vận chuyển nguyên vật liệu và hàng hóa trong nhà máy, kho vận và trung tâm logistics. Giải pháp tối ưu luồng di chuyển nội bộ, giảm thao tác thủ công và nâng cao năng suất sản xuất bền vững.
+          </p>
+          <div class="category-intro__action">
+            <label for="intro-more-factory" class="btn btn--primary category-intro__btn">
+              <span class="category-intro__label-more">Xem thêm bài viết</span>
+              <span class="category-intro__label-less">Thu gọn</span>
+              <svg class="btn__icon category-intro__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m0 0l6.75-6.75M12 19.5l-6.75-6.75" />
+              </svg>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="container category-products">
+        <h2 id="heading-factory" class="category-heading">ROBOT NHÀ MÁY</h2>
+        <div class="category-grid">
+          <article class="product-card">
+            <a href="#footer" class="product-card__link">
+              <div class="product-card__media">
+                <span class="badge">KEENON</span>
+                <img src="./assets/images/products/s100.png" alt="Robot giao hàng S100" loading="lazy" class="product-card__img">
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title"><span>Robot giao hàng S100</span></h3>
+                <p class="product-card__desc">Tải trọng lớn, tối ưu vận chuyển nội bộ</p>
+              </div>
+            </a>
+          </article>
+          <!-- Nhân bản thẻ .product-card để thêm sản phẩm robot nhà máy -->
+        </div>
+      </div>
+    </section>
+
+    <!-- === TAB 3: ROBOT TÒA NHÀ === -->
+    <section class="category-panel" data-cat="building" aria-labelledby="heading-building">
+      <div class="container">
+        <div class="category-intro">
+          <input type="checkbox" id="intro-more-building" class="sr-only intro-toggle">
+          <h2 class="category-intro__title">Robot tòa nhà thông minh</h2>
+          <p class="category-intro__text">
+            Giải pháp robot cho cao ốc văn phòng, khách sạn và trung tâm thương mại với khả năng tích hợp thang máy, giao nhận bưu kiện nội bộ và hỗ trợ đón tiếp khách tham quan tự động 24/7.
+          </p>
+          <div class="category-intro__action">
+            <label for="intro-more-building" class="btn btn--primary category-intro__btn">
+              <span class="category-intro__label-more">Xem thêm bài viết</span>
+              <span class="category-intro__label-less">Thu gọn</span>
+              <svg class="btn__icon category-intro__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m0 0l6.75-6.75M12 19.5l-6.75-6.75" />
+              </svg>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="container category-products">
+        <h2 id="heading-building" class="category-heading">ROBOT TÒA NHÀ</h2>
+        <div class="category-grid">
+          <article class="product-card">
+            <a href="#footer" class="product-card__link">
+              <div class="product-card__media">
+                <span class="badge">KEENON</span>
+                <img src="./assets/images/products/t11.png" alt="Robot phục vụ T11" loading="lazy" class="product-card__img">
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title"><span>Robot phục vụ T11</span></h3>
+                <p class="product-card__desc">Giao nhận nhanh gọn trong không gian tòa nhà</p>
+              </div>
+            </a>
+          </article>
+          <!-- Nhân bản thẻ .product-card để thêm sản phẩm robot tòa nhà -->
+        </div>
+      </div>
+    </section>
+
+    <!-- === TAB 4: ROBOT VỆ SINH === -->
+    <section class="category-panel" data-cat="cleaning" aria-labelledby="heading-cleaning">
+      <div class="container">
+        <div class="category-intro">
+          <input type="checkbox" id="intro-more-cleaning" class="sr-only intro-toggle">
+          <h2 class="category-intro__title">Robot vệ sinh thông minh</h2>
+          <p class="category-intro__text">
+            Các dòng robot chà sàn, hút bụi công nghiệp tự động lập lịch làm sạch, tránh chướng ngại vật chính xác và tự động sạc pin, phù hợp cho sân bay, trung tâm thương mại, bệnh viện và nhà xưởng.
+          </p>
+          <div class="category-intro__action">
+            <label for="intro-more-cleaning" class="btn btn--primary category-intro__btn">
+              <span class="category-intro__label-more">Xem thêm bài viết</span>
+              <span class="category-intro__label-less">Thu gọn</span>
+              <svg class="btn__icon category-intro__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m0 0l6.75-6.75M12 19.5l-6.75-6.75" />
+              </svg>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="container category-products">
+        <h2 id="heading-cleaning" class="category-heading">ROBOT VỆ SINH</h2>
+        <div class="category-grid">
+          <article class="product-card">
+            <a href="#footer" class="product-card__link">
+              <div class="product-card__media">
+                <span class="badge">KEENON</span>
+                <img src="./assets/images/products/cleaning-1.png" alt="Robot vệ sinh tự động" loading="lazy" class="product-card__img">
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title"><span>Tên robot vệ sinh</span></h3>
+                <p class="product-card__desc">Chà sàn, hút bụi diện tích lớn tự động</p>
+              </div>
+            </a>
+          </article>
+          <!-- Nhân bản thẻ .product-card để thêm sản phẩm robot vệ sinh -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER (đồng bộ với index.html) ==================== -->
+  <footer id="footer" class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__col">
+        <a href="./index.html" class="footer__logo" aria-label="Digicorp Robotics">
+          <img src="./assets/images/logo-digicorp.png" alt="Logo Digicorp Digital Life" loading="lazy" class="footer__logo-img">
+        </a>
+        <div class="social-list">
+          <a href="#" aria-label="Facebook" class="social-list__link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a href="#" aria-label="Messenger" class="social-list__link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.454 5.512 3.727 7.21V22l3.405-1.869c.909.252 1.871.388 2.868.388 5.523 0 10-4.145 10-9.276C22 6.145 17.523 2 12 2zm1.06 12.44l-2.55-2.72-4.97 2.72 5.46-5.8 2.61 2.72 4.91-2.72-5.46 5.8z"/></svg>
+          </a>
+          <a href="#" aria-label="Website" class="social-list__link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.485 6h16.97m-16.97 6h16.97"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="social-list__link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="#" aria-label="Zalo" class="social-list__text">Zalo</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__title">Công ty Cổ phần Digicorp</h3>
+        <ul class="info-list">
+          <li class="info-list__item">
+            <svg class="info-list__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            <div>
+              <strong class="info-list__label">Địa chỉ thuế:</strong>
+              <!-- Kiểm tra lại số nhà gốc trên Figma (36/91 hay 39/91) -->
+              <span>36/91, Trần Duy Hưng, Yên Hòa, Hà Nội</span>
+            </div>
+          </li>
+          <li class="info-list__item">
+            <svg class="info-list__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            <div>
+              <strong class="info-list__label">Hà Nội:</strong>
+              <span>Viwaseen Tower, 48 Tố Hữu, Đại Mỗ, Hà Nội</span>
+            </div>
+          </li>
+          <li class="info-list__item">
+            <svg class="info-list__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            <div>
+              <strong class="info-list__label">TP.HCM:</strong>
+              <span>105A Trương Thị Hoa, Tân Thới Hiệp, TP.HCM</span>
+            </div>
+          </li>
+          <li class="info-list__item">
+            <svg class="info-list__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            <div>
+              <strong class="info-list__label">Bắc Ninh:</strong>
+              <span>BT17, Đường Đấu Mã, Vũ Ninh, Bắc Ninh</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__title">Thông tin liên hệ</h3>
+        <ul class="info-list">
+          <li class="info-list__item">
+            <svg class="info-list__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+            <div>
+              <strong class="info-list__label">Số điện thoại:</strong>
+              <!-- Kiểm tra lại số điện thoại gốc trên Figma -->
+              <a href="tel:+84901725399" class="info-list__link">(+84) 901 725 399</a>
+            </div>
+          </li>
+          <li class="info-list__item">
+            <svg class="info-list__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+            <div>
+              <strong class="info-list__label">Email:</strong>
+              <a href="mailto:contact@digicorp.vn" class="info-list__link">contact@digicorp.vn</a>
+            </div>
+          </li>
+          <li class="info-list__item">
+            <svg class="info-list__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.485 6h16.97m-16.97 6h16.97"/></svg>
+            <div>
+              <strong class="info-list__label">Website:</strong>
+              <a href="https://digicorp.vn" target="_blank" rel="noopener noreferrer" class="info-list__link">digicorp.vn</a>
+            </div>
+          </li>
+        </ul>
+
+        <div class="footer__bct">
+          <a href="http://online.gov.vn" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/images/bo-cong-thuong.png" alt="Đã thông báo Bộ Công Thương" loading="lazy" class="footer__bct-img">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__copyright">
+      Copyright &copy; 2026 <strong>DIGICORP</strong>. All Right Reserved. <strong>Thiết kế Web MIMA</strong>
+    </div>
+  </footer>
+</body>
+</html>
