@@ -35,6 +35,10 @@
     --shadow-card: 0 6px 22px rgba(2, 132, 199, 0.1);
   }
   
+input[type="radio"].sr-only,
+input[type="checkbox"].sr-only {
+  display: none;
+}
   /* ==========================================================================
      2. RESET & BASE
      ========================================================================== */
@@ -486,44 +490,12 @@
     background: linear-gradient(to bottom, #005eb8, #1c85d8, #b9dcf7);
   }
   
-  .hero__img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+
+
+
   
-  .hero__overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(0, 87, 168, 0.65), rgba(0, 110, 199, 0.25) 55%, transparent);
-    pointer-events: none;
-  }
-  
-  .hero__content {
-    position: relative;
-    z-index: 2;
-    max-width: 820px;
-    padding: 76px 20px 0;
-    text-align: center;
-  }
-  
-  .hero__title {
-    font-size: 56px;
-    font-weight: 800;
-    line-height: 1.1;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    color: #ffffff;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-  }
-  
-  .hero__subtitle {
-    margin-top: 14px;
-    font-size: 18px;
-    font-weight: 500;
-    color: #f0f9ff;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
-  }
+ 
+
   
   /* ==========================================================================
      6. GIỚI THIỆU & COMPONENT .stat-item
@@ -1169,7 +1141,8 @@
   
   .footer__grid {
     display: grid;
-    grid-template-columns: 1fr 1.45fr 1fr;
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
     gap: 36px;
     padding-bottom: 32px;
     align-items: start;
@@ -1200,7 +1173,7 @@
     align-items: center;
     gap: 18px;
     margin-top: 20px;
-    color: var(--color-blue);
+    color: #149AFF;
   }
   
   .social-list__link {
@@ -1286,43 +1259,283 @@
     background: linear-gradient(to right, var(--color-blue), var(--color-blue-sky), var(--color-blue));
   }
   
-  /* ==========================================================================
-     13. RESPONSIVE
-     ========================================================================== */
-     @media (max-width: 1024px) {
-        .products-arrows,
-        .products-section .dots {
-          display: none;
-        }
-      
-        .products-viewport {
-          overflow-x: auto;
-          scroll-snap-type: x mandatory;
-          margin: 0;
-          scrollbar-width: none;
-        }
-      
-        .products-viewport::-webkit-scrollbar {
-          display: none;
-        }
-      
-        .products-track {
-          transform: none !important;
-          gap: 16px;
-        }
-      
-        .product-card {
-          flex: 0 0 calc((100% - 16px) / 2);
-          padding: 0;
-          scroll-snap-align: start;
-        }
-      }
-      
-      @media (max-width: 640px) {
-        .product-card {
-          flex: 0 0 80%;
-        }
-      }
+  /* Khóa tràn ngang mà không làm hỏng position: sticky của header */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.site-header,
+main,
+.section {
+  width: 100%;
+}
+
+/* Cho phép các cột grid/flex co gọn đúng khung màn hình nhỏ */
+.about__grid > *,
+.why-layout > *,
+.news-featured > *,
+.capability-grid > *,
+.footer__grid > * {
+  min-width: 0;
+}
+
+/* Reset sạch HERO: ôm sát theo chiều cao thật của ảnh, bỏ nền xanh thừa */
+.hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  overflow: hidden;
+}
+
+.hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   13. RESPONSIVE 
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .header__nav {
+    gap: 20px;
+  }
+
+  .nav-link {
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Header: ẩn menu ngang, bật hamburger */
+  .header__inner {
+    height: 70px;
+    gap: 12px;
+  }
+
+  .header__logo-img {
+    height: 44px;
+    max-width: 165px;
+  }
+
+  .header__nav {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .mobile-menu__nav {
+    z-index: 50;
+  }
+
+  /* Giới thiệu, Vì sao chọn, Tin tức nổi bật: xếp 1 cột */
+  .about__grid,
+  .why-layout,
+  .news-featured {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about__logo-wrap {
+    padding: 8px 0;
+  }
+
+  .about__logo-img {
+    max-width: 260px;
+  }
+
+  .news-featured__media {
+    order: -1;
+  }
+
+  /* Lưới 2 cột cho tablet */
+  .solutions-grid,
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .partners-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Slider sản phẩm: chuyển sang vuốt ngang */
+  .products-arrows,
+  .products-arrow,
+  .products-section .dots {
+    display: none;
+  }
+
+  .products-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0;
+    scrollbar-width: none;
+  }
+
+  .products-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .products-track {
+    transform: none !important;
+    gap: 16px;
+  }
+
+  .product-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+    padding: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Footer 2 cột trên, hàng logo trải ngang */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
+  }
+
+  .footer__grid > .footer__col:first-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(2, 132, 199, 0.14);
+  }
+
+  .footer__grid > .footer__col:first-child .social-list {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-py: 44px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .section-heading {
+    font-size: 21px;
+  }
+
+  /* Header gọn vừa cả màn 320px - 390px */
+  .header__inner {
+    height: 64px;
+    gap: 10px;
+  }
+
+  .header__logo-img {
+    height: 38px;
+    max-width: 145px;
+  }
+
+  .header__actions {
+    gap: 8px;
+  }
+
+  .lang-switcher {
+    gap: 6px;
+  }
+
+  .lang-switcher__img {
+    width: 24px;
+    height: 16px;
+  }
+
+  .mobile-menu__toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Giới thiệu: chữ dễ đọc, 4 chỉ số chia 2x2 */
+  .about__grid {
+    gap: 20px;
+  }
+
+  .about__logo-img {
+    max-width: 200px;
+  }
+
+  .about__title {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .about__desc {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .stats-grid {
+    gap: 16px 20px;
+    margin-top: 24px;
+  }
+
+  .stat-item__value {
+    font-size: 25px;
+  }
+
+  .stat-item__label {
+    font-size: 13px;
+  }
+
+  /* Các lưới xếp 1 cột trên điện thoại */
+  .solutions-grid,
+  .news-grid,
+  .why-grid,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card {
+    flex: 0 0 80%;
+  }
+
+  .partners-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .footer__grid {
+    gap: 24px;
+  }
+
+  .footer__grid > .footer__col:first-child {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .footer__logo-img {
+    height: 64px;
+  }
+
+  .footer__title {
+    font-size: 16px;
+  }
+
+  .info-list {
+    font-size: 14.5px;
+  }
+
+  .footer__copyright {
+    font-size: 13px;
+  }
+}
 
 
 
@@ -1781,9 +1994,49 @@
     to { transform: translateX(calc(-50% - 8px)); }
   }
   
-  @media (prefers-reduced-motion: reduce) {
+  @media (max-width: 1024px) {
+    .partners-marquee {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 0 20px;
+    }
+  
+    /* Xóa ranh giới 3 hàng để các logo tự dồn đều thành 1 lưới liền mạch */
+    .partners-marquee__row,
     .partners-marquee__track {
+      display: contents;
+      overflow: visible;
       animation: none;
+      transform: none;
+    }
+  
+    /* Ẩn các bản logo nhân đôi (chỉ desktop mới cần để nối vòng marquee) */
+    .partners-marquee .partner-card[aria-hidden="true"] {
+      display: none;
+    }
+  
+    .partners-marquee .partner-card {
+      flex: none;
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      aspect-ratio: 190 / 76; /* Giữ đúng tỉ lệ thẻ gốc, không bị cắt mép */
+    }
+  
+    .partners-marquee .partner-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+  
+  /* Mobile (rộng từ 640px trở xuống): đổi sang lưới 2 cột cho logo đủ lớn dễ nhìn */
+  @media (max-width: 640px) {
+    .partners-marquee {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 0 16px;
     }
   }
   
@@ -1964,21 +2217,86 @@
     letter-spacing: 0.03em;
     box-shadow: 0 8px 24px rgba(0, 136, 255, 0.4);
     transition: transform 0.2s ease, filter 0.2s ease;
+  }.cta-banner__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+    padding: 18px 46px;
+    border: 2px solid #00a8ff;
+    border-radius: var(--radius-pill);
+    background:
+      /* Ánh sáng cyan hắt nhẹ vào giữa mép trên & dưới */
+      radial-gradient(50% 60% at 50% 0%, rgba(0, 224, 255, 0.35) 0%, transparent 100%),
+      radial-gradient(50% 60% at 50% 100%, rgba(0, 224, 255, 0.35) 0%, transparent 100%),
+      linear-gradient(180deg, #0068f0 0%, #004dc9 50%, #0062e8 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    box-shadow:
+      /* Hào quang hắt ra ngoài */
+      0 0 12px rgba(0, 174, 255, 0.75),
+      0 0 28px rgba(0, 119, 255, 0.55),
+      /* Ánh sáng hắt ngược vào trong viền */
+      inset 0 0 16px rgba(0, 212, 255, 0.45),
+      inset 0 1px 6px rgba(186, 230, 253, 0.35),
+      inset 0 -1px 6px rgba(186, 230, 253, 0.35);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.25s ease;
   }
   
+  /* 2 vệt lóe sáng trắng-cyan nằm chính giữa cạnh trên và cạnh dưới */
+  .cta-banner__btn::before,
+  .cta-banner__btn::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 65%;
+    height: 12px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background:
+      /* Điểm trắng sắc ở tâm */
+      radial-gradient(ellipse 16px 4px at 50% 50%, #ffffff 0%, rgba(165, 243, 252, 0.95) 45%, transparent 100%),
+      /* Quầng sáng xanh cyan loang rộng */
+      radial-gradient(ellipse 38% 100% at 50% 50%, rgba(0, 224, 255, 0.65) 0%, transparent 75%),
+      /* Đường sáng mảnh chạy ngang dọc theo border */
+      linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.75) 28%, #e0faff 50%, rgba(0, 212, 255, 0.75) 72%, transparent 100%) center / 100% 2px no-repeat;
+  }
+  
+  /* Căn đúng tâm border 2px (nửa height 6px + nửa border 1px = 7px) */
+  .cta-banner__btn::before {
+    top: -7px;
+  }
+  
+  .cta-banner__btn::after {
+    bottom: -7px;
+  }
+  
+  /* Chỉnh mũi tên mảnh và thoáng hơn giống ảnh mẫu */
   .cta-banner__btn svg {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.6;
     transition: transform 0.2s ease;
   }
   
   .cta-banner__btn:hover {
-    filter: brightness(1.08);
     transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+      0 0 16px rgba(0, 200, 255, 0.9),
+      0 0 38px rgba(0, 128, 255, 0.7),
+      inset 0 0 20px rgba(0, 224, 255, 0.55),
+      inset 0 1px 8px rgba(224, 242, 254, 0.5),
+      inset 0 -1px 8px rgba(224, 242, 254, 0.5);
   }
   
   .cta-banner__btn:hover svg {
-    transform: translateX(3px);
+    transform: translateX(4px);
   }
   
   /* Responsive trang Giới thiệu */
