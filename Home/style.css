@@ -1128,26 +1128,40 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 80px;
+  height: 82px;
+  padding: 14px 24px;
   background-color: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border: 1px solid #d6ecff;
+  border-radius: 10px;
   overflow: hidden;
   transition: border-color 0.25s ease, box-shadow 0.25s ease,
     transform 0.25s ease;
 }
 
+/* Phóng riêng các logo có khoảng trắng thừa trong file gốc */
+.partner-card__img--aiaivn {
+  transform: scale(2.5);
+}
+
+.partner-card__img--square {
+  transform: scale(1.95); /* Dùng cho Hanoitourist, The Pearl Hoi An */
+}
+
+.partner-card__img--vnpt {
+  transform: scale(1.6);
+}
+
 .partner-card:hover {
-  border-color: rgba(14, 165, 233, 0.35);
-  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.3),
-    0 8px 18px rgba(2, 132, 199, 0.12);
+  border-color: rgba(14, 165, 233, 0.45);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.12);
 }
 
 .partner-card__img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 0;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -2040,31 +2054,32 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   animation-play-state: paused;
 }
 
-.partners-marquee .partner-card {
-  flex: 0 0 190px;
-  height: 80px;
-  padding: 0;
+/* Chừa đủ khoảng trống trong Gap để bóng xanh khi hover không bị cắt mất */
+.partners-marquee__row {
   overflow: hidden;
+  width: 100%;
+  padding: 10px 0 18px;
+  margin: -10px 0 -18px;
+}
+
+.partners-marquee .partner-card {
+  flex: 0 0 210px;
+  height: 82px;
+  padding: 12px 20px;
   background-color: #ffffff;
-  border: 1px solid transparent; /* Ẩn viền ngoài để khỏi thành 2 lớp với viền sẵn trong PNG */
+  border: 1px solid #d6ecff;
   border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: none;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
 .partners-marquee .partner-card:hover {
-  transform: none;
-  border-color: #bae6fd;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);
-}
-
-.partners-marquee .partner-card__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  object-fit: cover;
-  object-position: center;
+  transform: translateY(-2px);
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.3),
+    0 8px 18px rgba(2, 132, 199, 0.12);
 }
 
 /* Lệch sẵn ngay khi mở trang để 2 mép đều có thẻ ló ra và hàng 2 so le nửa thẻ */
@@ -2081,33 +2096,6 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 
 .partners-marquee__row:hover .partners-marquee__track {
   animation-play-state: paused;
-}
-
-.partners-marquee .partner-card {
-  flex: 0 0 190px;
-  height: auto;
-  aspect-ratio: 19 / 10; /* Chỉnh lại cho khớp đúng tỉ lệ gốc của ảnh */
-  padding: 0;
-  overflow: hidden;
-  background-color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  box-shadow: none;
-  transition: box-shadow 0.25s ease;
-}
-
-.partners-marquee .partner-card:hover {
-  transform: none;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.14);
-}
-
-.partners-marquee .partner-card__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  object-fit: contain;
-  object-position: center;
 }
 
 /* Chứng nhận & Giải thưởng */
