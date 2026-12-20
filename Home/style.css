@@ -2004,7 +2004,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   flex-direction: column;
   gap: 20px;
   width: 100%;
-  max-width: var(--container-max);
+  max-width: 2000px;
   margin: 36px auto 0;
   padding: 0 20px;
 }
