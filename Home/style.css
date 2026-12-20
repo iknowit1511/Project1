@@ -1,23 +1,23 @@
 /* ==========================================================================
    DIGICORP ROBOTICS - MAIN STYLESHEET
    --------------------------------------------------------------------------
-   BẢN ĐỒ TÌM NHANH KHI CẦN SỬA LỖI (Ctrl + F theo số mục):
-   1.  BIẾN TOÀN CỤC           -> Đổi màu, font, bo góc, chiều rộng khung
-   2.  RESET & BASE            -> Reset margin, khóa tràn ngang, sr-only
+   BẢN ĐỒ TRA CỨU NHANH (Ctrl + F theo số mục):
+   1.  BIẾN TOÀN CỤC           -> Màu, font, khung, bo góc, đổ bóng
+   2.  RESET & BASE            -> Reset, khóa tràn ngang, sr-only, skip-link
    3.  LAYOUT & MÀU NỀN        -> .container, bản đồ màu nền từng section
    4.  UI DÙNG CHUNG           -> .btn (vệt sáng), .badge, .dots
-   5.  HEADER & MENU           -> Gạch chân hover/active, dropdown, mobile menu
-   6.  HERO BANNER             -> Ảnh banner full trang chủ & giới thiệu
-   7.  GIỚI THIỆU & CHỈ SỐ     -> .about__logo-img (hover scale), .stat-item
-   8.  GIẢI PHÁP               -> .solution-card (overlay mờ + hover)
-   9.  SẢN PHẨM & SLIDER       -> .product-card, mũi tên, radio slide
-   10. ĐỐI TÁC                 -> .partners-grid (index), .partner-card
-   11. VÌ SAO NÊN CHỌN         -> .why-card tĩnh (chữ số gradient)
+   5.  HEADER & MENU           -> Thanh quét sáng, gạch chân, dropdown, mobile
+   6.  HERO BANNER             -> Ôm sát ảnh thật + hiệu ứng mở trang êm
+   7.  GIỚI THIỆU & CHỈ SỐ     -> Logo zoom nhẹ, .stat-item (thanh cyan đáy)
+   8.  GIẢI PHÁP               -> .solution-card (blur nền + hiện chữ theo nhịp)
+   9.  SẢN PHẨM & SLIDER       -> .product-card (vệt sáng kính), mũi tên, radio
+   10. ĐỐI TÁC (INDEX)         -> .partners-grid, .partner-card
+   11. VÌ SAO NÊN CHỌN         -> .why-card (vạch cyan cạnh trái + nhích 3px)
    12. TIN TỨC                 -> .news-featured, .news-card, .seo-note
    13. FOOTER                  -> .footer__grid, .social-list, .info-list
    14. TRANG PRODUCTS          -> Breadcrumb, 4 tab danh mục, xem thêm/thu gọn
-   15. TRANG ABOUT             -> Timeline, bento, marquee đối tác, CTA neon
-   16. RESPONSIVE & MOTION     -> Tablet (≤1024px), Mobile (≤640px), reduce-motion
+   15. TRANG ABOUT             -> Timeline, bento, marquee 3 hàng, CTA neon
+   16. RESPONSIVE & MOTION     -> 1180px, 1024px, 640px, hover chuột, reduce
    17. KEYFRAMES               -> Toàn bộ animation dùng chung
    ========================================================================== */
 
@@ -28,6 +28,7 @@
   /* Màu thương hiệu */
   --color-blue: #0284c7;
   --color-blue-dark: #0369a1;
+  --color-blue-deep: #005bb5;
   --color-blue-sky: #0ea5e9;
   --color-blue-light: #e8f4fd;
   --color-blue-soft: #edf5fc;
@@ -39,7 +40,7 @@
   --color-text-muted: #475569;
   --color-text-light: #94a3b8;
   --color-bg: #ffffff;
-  --color-bg-alt: #f8fcff; /* Chỉnh mã hex Figma tại đây (vd: #f6f9fc) */
+  --color-bg-alt: #f8fcff;
   --color-border: #e2e8f0;
   --color-border-soft: #f1f5f9;
 
@@ -58,8 +59,8 @@
 }
 
 /* ==========================================================================
-     2. RESET & BASE
-     ========================================================================== */
+         2. RESET & BASE
+         ========================================================================== */
 *,
 *::before,
 *::after {
@@ -72,7 +73,7 @@ html {
   scroll-behavior: smooth;
   width: 100%;
   max-width: 100%;
-  overflow-x: clip; /* Giữ position: sticky của header hoạt động */
+  overflow-x: clip; /* Khóa tràn ngang nhưng vẫn giữ position: sticky của Header */
 }
 
 body {
@@ -148,9 +149,27 @@ input[type="checkbox"].sr-only {
   left: 12px;
 }
 
+/* Focus bàn phím gọn gàng, không hiện khi bấm chuột */
+.nav-link:focus-visible,
+.btn:focus-visible,
+.activity-card__link:focus-visible,
+.social-list__link:focus-visible,
+.social-list__text:focus-visible,
+.info-list__link:focus-visible,
+.mobile-menu__toggle:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.cta-banner__btn:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 4px;
+}
+
 /* ==========================================================================
-     3. LAYOUT & BẢN ĐỒ MÀU NỀN TỪNG SECTION (Chỉnh xen kẽ trắng/nhạt tại đây)
-     ========================================================================== */
+         3. LAYOUT & BẢN ĐỒ MÀU NỀN TỪNG SECTION
+         ========================================================================== */
 .site-header,
 main,
 .section {
@@ -177,7 +196,7 @@ main,
   border-top: 1px solid var(--color-border-soft);
 }
 
-/* Cho phép con của grid/flex co gọn, không gây tràn ngang trên mobile */
+/* Cho phép cột grid/flex co gọn trên màn hình nhỏ, tránh đẩy tràn ngang */
 .about__grid > *,
 .why-layout > *,
 .news-featured > *,
@@ -186,8 +205,9 @@ main,
   min-width: 0;
 }
 
-/* --- Bản đồ màu nền riêng từng trang --- */
-/* Trang chủ (index.html): #about & #products nhạt, #solutions trắng */
+/* --- Bản đồ màu nền từng trang (xen kẽ trắng / xanh rất nhạt) --- */
+/* Trang chủ (index.html) */
+.about-section,
 #about,
 #products {
   background-color: var(--color-bg-alt);
@@ -197,7 +217,7 @@ main,
   background-color: var(--color-bg);
 }
 
-/* Trang Giới thiệu (about.html): xen kẽ nhạt -> trắng */
+/* Trang Giới thiệu (about.html) */
 .about-overview,
 section:has(#capability-heading),
 .awards-section {
@@ -206,6 +226,7 @@ section:has(#capability-heading),
 
 .timeline-section,
 .partners-marquee-section,
+.section--alt:has(#activities-heading),
 section:has(#activities-heading) {
   background-color: var(--color-bg);
 }
@@ -231,6 +252,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   text-transform: uppercase;
   letter-spacing: -0.01em;
   color: #0f172a;
+  text-wrap: balance;
 }
 
 .text-blue {
@@ -242,8 +264,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 /* ==========================================================================
-     4. UI DÙNG CHUNG (.btn, .badge, .dots)
-     ========================================================================== */
+         4. UI DÙNG CHUNG (.btn, .badge, .dots)
+         ========================================================================== */
 .btn {
   position: relative;
   overflow: hidden;
@@ -382,19 +404,26 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   background-color: #cbd5e1;
 }
 
+.dots__item--active {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-blue);
+}
+
 /* ==========================================================================
-     5. HEADER & MENU
-     ========================================================================== */
+         5. HEADER & MENU
+         ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow: var(--shadow-soft);
 }
 
-/* Dải sáng cyan chạy mảnh dọc mép dưới Header */
+/* Đường sáng cyan mảnh quét dọc mép dưới Header */
 .site-header::after {
   content: "";
   position: absolute;
@@ -453,11 +482,9 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   letter-spacing: 0.015em;
   white-space: nowrap;
   color: #334155;
-  text-decoration: none;
   transition: color 0.2s ease;
 }
 
-/* Thanh gạch chân (mặc định ẩn: scaleX = 0) */
 .nav-link::after {
   content: "";
   position: absolute;
@@ -472,12 +499,11 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Bù trừ padding: 12px 0 của toggle để gạch chân thẳng hàng với menu thường */
+/* Bù padding: 12px 0 của toggle để gạch chân thẳng hàng với mục menu thường */
 .nav-dropdown__toggle::after {
   bottom: 8px;
 }
 
-/* Bật chữ xanh cho mục hover, trang hiện tại, hoặc dropdown đang mở */
 .nav-link:hover,
 .nav-link--active,
 .nav-dropdown:hover > .nav-dropdown__toggle,
@@ -489,10 +515,6 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   font-weight: 700;
 }
 
-/* Bật thanh gạch chân:
-     - Hiện khi rê chuột: .nav-link:hover::after
-     - Hiện khi focus dropdown: .nav-dropdown:focus-within .nav-dropdown__toggle::after
-     - Nếu muốn giữ gạch chân ở trang đang chọn, thêm lại: , .nav-link--active::after */
 .nav-link:hover::after,
 .nav-dropdown:focus-within .nav-dropdown__toggle::after {
   transform: scaleX(1);
@@ -521,6 +543,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   position: absolute;
   top: 100%;
   left: 0;
+  z-index: 50;
   width: 230px;
   padding: 8px;
   background: #ffffff;
@@ -529,8 +552,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
   pointer-events: none;
+  transform: translateY(8px);
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
@@ -538,8 +561,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 .nav-dropdown:focus-within .nav-dropdown__menu {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
   pointer-events: auto;
+  transform: translateY(0);
 }
 
 .nav-dropdown:hover .nav-dropdown__icon,
@@ -603,7 +626,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   object-fit: cover;
 }
 
-/* Menu mobile (<details>) */
+/* Menu mobile (thuần HTML <details>) */
 .mobile-menu {
   display: none;
 }
@@ -668,8 +691,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 /* ==========================================================================
-     6. HERO BANNER (Ôm sát theo đúng chiều cao ảnh thật)
-     ========================================================================== */
+         6. HERO BANNER (Ôm sát chiều cao thật của ảnh)
+         ========================================================================== */
 .hero {
   position: relative;
   display: block;
@@ -689,8 +712,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 /* ==========================================================================
-     7. GIỚI THIỆU & CHỈ SỐ (.stat-item)
-     ========================================================================== */
+         7. GIỚI THIỆU & CHỈ SỐ (.stat-item)
+         ========================================================================== */
 .about__grid {
   display: grid;
   grid-template-columns: 5fr 7fr;
@@ -710,6 +733,9 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   max-width: 360px;
   height: auto;
   object-fit: contain;
+}
+
+.about__logo-wrap img {
   transform-origin: center center;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
@@ -720,6 +746,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   line-height: 1.35;
   text-transform: uppercase;
   color: #0f172a;
+  text-wrap: balance;
 }
 
 .about__desc {
@@ -782,8 +809,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 /* ==========================================================================
-     8. GIẢI PHÁP (.solution-card)
-     ========================================================================== */
+         8. GIẢI PHÁP (.solution-card)
+         ========================================================================== */
 .solutions-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -835,6 +862,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   transition: opacity 0.25s ease;
 }
 
+.solution-card__title,
 .solution-card__desc,
 .solution-card__overlay .btn {
   opacity: 0;
@@ -842,8 +870,18 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.solution-card__title {
+  display: flex;
+  flex-direction: column;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
 .solution-card__desc {
-  margin: 0 0 18px;
+  margin: 12px 0 18px;
   font-size: 13.5px;
   line-height: 1.5;
   color: #f8fafc;
@@ -860,29 +898,36 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   pointer-events: auto;
 }
 
+.solution-card:hover .solution-card__title,
+.solution-card:focus-within .solution-card__title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.04s;
+}
+
 .solution-card:hover .solution-card__desc,
 .solution-card:focus-within .solution-card__desc {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: 0.06s;
+  transition-delay: 0.09s;
 }
 
 .solution-card:hover .solution-card__overlay .btn,
 .solution-card:focus-within .solution-card__overlay .btn {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: 0.12s;
+  transition-delay: 0.14s;
 }
 
 /* ==========================================================================
-     9. SẢN PHẨM & SLIDER THUẦN CSS (.product-card)
-     ========================================================================== */
+         9. SẢN PHẨM & SLIDER THUẦN CSS (.product-card)
+         ========================================================================== */
 .products-wrapper {
   position: relative;
   margin-top: 36px;
 }
 
-/* Chừa padding trên/dưới để bóng hover không bị cắt */
+/* Chừa đệm trên/dưới để đổ bóng hover không bị cắt */
 .products-viewport {
   overflow: hidden;
   margin: 0 -12px;
@@ -990,6 +1035,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   color: var(--color-text-muted);
 }
 
+/* Mũi tên trái / phải */
 .products-arrow {
   position: absolute;
   top: 40%;
@@ -1027,6 +1073,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   height: 26px;
 }
 
+/* Dots bấm được */
 .products-section .dots__item {
   display: inline-block;
   cursor: pointer;
@@ -1068,8 +1115,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 /* ==========================================================================
-     10. ĐỐI TÁC (.partner-card)
-     ========================================================================== */
+         10. ĐỐI TÁC (INDEX) — .partners-grid & .partner-card
+         ========================================================================== */
 .partners-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -1091,8 +1138,9 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 .partner-card:hover {
-  border-color: rgba(14, 165, 233, 0.55);
-  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.14);
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.3),
+    0 8px 18px rgba(2, 132, 199, 0.12);
 }
 
 .partner-card__img {
@@ -1104,8 +1152,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 /* ==========================================================================
-     11. VÌ SAO NÊN CHỌN (.why-card — danh sách liệt kê tĩnh 01 - 06)
-     ========================================================================== */
+       11. VÌ SAO NÊN CHỌN (.why-card — khôi phục hiệu ứng hover đồng bộ)
+       ========================================================================== */
 .why-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1119,6 +1167,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   overflow: hidden;
   background-color: #ffffff;
   box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.3s ease;
 }
 
 .why-showcase__img {
@@ -1127,6 +1176,16 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   height: 100%;
   aspect-ratio: 16 / 11;
   object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.why-showcase:hover {
+  box-shadow: 0 0 0 1.5px rgba(14, 165, 233, 0.4),
+    0 12px 26px rgba(2, 132, 199, 0.16);
+}
+
+.why-showcase:hover .why-showcase__img {
+  transform: scale(1.04);
 }
 
 .why-grid {
@@ -1139,6 +1198,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 .why-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1150,10 +1211,26 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-soft);
   cursor: default;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+/* Thanh sáng cyan trượt dưới đáy thẻ khi rê chuột */
+.why-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-blue), #38bdf8, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .why-card__num {
-  align-self: flex-start; /* Giữ gradient gói gọn đúng trong 2 chữ số */
+  align-self: flex-start;
   width: fit-content;
   display: inline-block;
   font-size: 24px;
@@ -1164,6 +1241,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .why-card__text {
@@ -1172,11 +1251,30 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   font-weight: 500;
   line-height: 1.4;
   color: var(--color-text-muted);
+  transition: color 0.25s ease;
+}
+
+.why-card:hover {
+  border-color: rgba(14, 165, 233, 0.45);
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.22),
+    0 12px 24px rgba(2, 132, 199, 0.14);
+}
+
+.why-card:hover::after {
+  transform: scaleX(1);
+}
+
+.why-card:hover .why-card__num {
+  transform: scale(1.08);
+}
+
+.why-card:hover .why-card__text {
+  color: #0f172a;
 }
 
 /* ==========================================================================
-     12. TIN TỨC (.news-featured, .news-card, .seo-note)
-     ========================================================================== */
+         12. TIN TỨC (.news-featured, .news-card, .seo-note)
+         ========================================================================== */
 .news-featured {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1190,6 +1288,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   font-weight: 800;
   line-height: 1.3;
   color: #0f172a;
+  text-wrap: balance;
 }
 
 .news-featured__desc {
@@ -1331,6 +1430,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   color: var(--color-text-light);
 }
 
+/* Đoạn mô tả SEO mờ dần */
 .seo-note {
   margin-top: 48px;
   padding-top: 32px;
@@ -1348,12 +1448,14 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 .seo-note__action {
+  position: relative;
+  z-index: 2;
   margin-top: -12px;
 }
 
 /* ==========================================================================
-     13. FOOTER
-     ========================================================================== */
+         13. FOOTER
+         ========================================================================== */
 .site-footer {
   padding-top: 36px;
   background-color: var(--color-blue-soft);
@@ -1492,8 +1594,8 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 /* ==========================================================================
-     14. TRANG DANH MỤC SẢN PHẨM (products.html)
-     ========================================================================== */
+         14. TRANG DANH MỤC SẢN PHẨM (products.html)
+         ========================================================================== */
 .products-page {
   padding-bottom: 72px;
   background-color: var(--color-bg);
@@ -1618,6 +1720,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   outline-offset: 2px;
 }
 
+/* Đoạn giới thiệu mờ dần + nút Xem thêm / Thu gọn */
 .category-intro {
   position: relative;
   margin-top: 28px;
@@ -1722,7 +1825,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   padding: 0;
 }
 
-/* Slider riêng tab Robot nhà hàng */
+/* Slider thuần CSS riêng cho tab Robot nhà hàng */
 .cat-slider .products-arrow {
   display: none;
 }
@@ -1744,13 +1847,14 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 /* ==========================================================================
-     15. TRANG GIỚI THIỆU (about.html)
-     ========================================================================== */
+         15. TRANG GIỚI THIỆU (about.html)
+         ========================================================================== */
 .about-overview {
   padding-top: 28px;
   padding-bottom: 48px;
 }
 
+/* Hành trình phát triển (2015 - 2026): tối giản còn đúng 1 hiệu ứng zoom ảnh */
 .timeline-section {
   padding-top: 32px;
 }
@@ -1772,15 +1876,12 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   font-weight: 700;
   line-height: 1.2;
   color: var(--color-text-light);
-  transition: color 0.2s ease;
 }
 
 .timeline-item__media {
-  position: relative;
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  transition: box-shadow 0.3s ease;
 }
 
 .timeline-item__img {
@@ -1791,47 +1892,26 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 .timeline-item__desc {
-  position: relative;
-  margin-top: 10px;
-  padding-top: 8px;
+  margin-top: 12px;
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--color-text-muted);
+}
+
+/* Chỉ giữ 1 hiệu ứng: zoom nhẹ ảnh khi rê chuột */
+.timeline-item:hover .timeline-item__img {
+  transform: scale(1.05);
+}
+
+.timeline-item__year {
   transition: color 0.2s ease;
 }
 
-.timeline-item__desc::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-blue), #38bdf8, transparent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.timeline-item:hover .timeline-item__year,
-.timeline-item:hover .timeline-item__desc {
+.timeline-item:hover .timeline-item__year {
   color: var(--color-blue);
 }
 
-.timeline-item:hover .timeline-item__media {
-  box-shadow: 0 0 0 2px var(--color-blue-sky),
-    0 10px 24px rgba(2, 132, 199, 0.2);
-}
-
-.timeline-item:hover .timeline-item__img {
-  transform: scale(1.06);
-}
-
-.timeline-item:hover .timeline-item__desc::before {
-  transform: scaleX(1);
-}
-
-/* Bento năng lực + Bản đồ */
+/* Khẳng định vị thế bằng năng lực (Bento + Bản đồ) */
 .capability-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -1914,15 +1994,15 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   filter: drop-shadow(0 8px 20px rgba(2, 132, 199, 0.24));
 }
 
-/* Marquee đối tác (căn giữa trong khung 1240px, chừa vùng đệm không cắt viền hover) */
+/* Đối tác khách hàng: Marquee 3 hàng căn giữa dưới tiêu đề */
 .partners-marquee-section {
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .partners-marquee {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   width: 100%;
   max-width: var(--container-max);
   margin: 36px auto 0;
@@ -1932,33 +2012,28 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 .partners-marquee__row {
   overflow: hidden;
   width: 100%;
-  padding: 12px 0 18px;
-  margin: -12px 0 -18px;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 6%,
-    #000 94%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 6%,
-    #000 94%,
-    transparent 100%
-  );
+  padding: 6px 0 10px;
+  margin: -6px 0 -10px;
 }
 
 .partners-marquee__track {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   width: max-content;
+  will-change: transform;
   animation: partner-scroll 28s linear infinite;
 }
 
+/* Lệch sẵn để ngay khi mở trang hàng 2 xếp so le với hàng 1 & 3 */
+.partners-marquee__row:nth-child(1) .partners-marquee__track,
+.partners-marquee__row:nth-child(3) .partners-marquee__track {
+  animation-delay: -4s;
+}
+
+.partners-marquee__row:nth-child(2) .partners-marquee__track,
 .partners-marquee__row--reverse .partners-marquee__track {
   animation-direction: reverse;
+  animation-delay: -3.5s;
 }
 
 .partners-marquee__row:hover .partners-marquee__track {
@@ -1967,7 +2042,72 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 
 .partners-marquee .partner-card {
   flex: 0 0 190px;
-  height: 76px;
+  height: 80px;
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid transparent; /* Ẩn viền ngoài để khỏi thành 2 lớp với viền sẵn trong PNG */
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.partners-marquee .partner-card:hover {
+  transform: none;
+  border-color: #bae6fd;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);
+}
+
+.partners-marquee .partner-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Lệch sẵn ngay khi mở trang để 2 mép đều có thẻ ló ra và hàng 2 so le nửa thẻ */
+.partners-marquee__row:nth-child(1) .partners-marquee__track,
+.partners-marquee__row:nth-child(3) .partners-marquee__track {
+  animation-delay: -4s;
+}
+
+.partners-marquee__row:nth-child(2) .partners-marquee__track,
+.partners-marquee__row--reverse .partners-marquee__track {
+  animation-direction: reverse;
+  animation-delay: -3s;
+}
+
+.partners-marquee__row:hover .partners-marquee__track {
+  animation-play-state: paused;
+}
+
+.partners-marquee .partner-card {
+  flex: 0 0 190px;
+  height: auto;
+  aspect-ratio: 19 / 10; /* Chỉnh lại cho khớp đúng tỉ lệ gốc của ảnh */
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  box-shadow: none;
+  transition: box-shadow 0.25s ease;
+}
+
+.partners-marquee .partner-card:hover {
+  transform: none;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.14);
+}
+
+.partners-marquee .partner-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
 }
 
 /* Chứng nhận & Giải thưởng */
@@ -2008,7 +2148,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   transform: scale(1.05);
 }
 
-/* Hoạt động nổi bật */
+/* Hoạt động nổi bật (3 cột) */
 .activities-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2082,7 +2222,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   color: var(--color-text-light);
 }
 
-/* Link "Khám phá thêm" kèm gạch sáng cyan trượt từ trái sang phải */
+/* Link "Khám phá thêm" kèm gạch sáng cyan trượt mượt */
 .activity-card__link {
   position: relative;
   display: inline-flex;
@@ -2103,7 +2243,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   content: "";
   position: absolute;
   left: 0;
-  right: -5px;
+  right: 0;
   bottom: 0;
   height: 2px;
   border-radius: 2px;
@@ -2116,26 +2256,22 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 .activity-card__link svg {
   width: 16px;
   height: 16px;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
-.activity-card__link:hover,
-.activity-card__link:focus-visible {
+.activity-card__link:hover {
   color: var(--color-blue-dark);
 }
 
-.activity-card__link:hover::after,
-.activity-card__link:focus-visible::after {
+.activity-card__link:hover::after {
   transform: scaleX(1);
 }
 
-.activity-card__link:hover svg,
-.activity-card__link:focus-visible svg {
-  transform: translateX(5px);
-  filter: drop-shadow(0 0 6px rgba(14, 165, 233, 0.55));
+.activity-card__link:hover svg {
+  transform: translateX(4px);
 }
 
-/* CTA Banner cuối trang (nút neon 2 tia sáng trắng) */
+/* CTA Banner cuối trang (nút neon 2 tia sáng trắng-cyan) */
 .cta-banner {
   position: relative;
   padding: 68px 0;
@@ -2174,6 +2310,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   line-height: 1.3;
   text-transform: uppercase;
   letter-spacing: 0.01em;
+  text-wrap: balance;
 }
 
 .cta-banner__subtitle {
@@ -2283,10 +2420,10 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 /* ==========================================================================
-     16. RESPONSIVE, HOVER CHỈ CHO CHUỘT & REDUCED MOTION
-     ========================================================================== */
+         16. RESPONSIVE, HOVER CHỈ CHO CHUỘT & REDUCED MOTION
+         ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
-  .about__logo-img:hover {
+  .about__logo-wrap img:hover {
     transform: scale(1.06);
     filter: drop-shadow(0 8px 18px rgba(2, 132, 199, 0.16));
   }
@@ -2301,8 +2438,12 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     transform: translateY(-3px);
   }
 
-  .partner-card:hover {
+  .partners-grid .partner-card:hover {
     transform: translateY(-2px);
+  }
+
+  .why-card:hover {
+    transform: translateX(3px);
   }
 }
 
@@ -2336,7 +2477,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     display: block;
   }
 
-  /* Lưới 1 cột cho khối lớn */
+  /* Khối lớn xếp 1 cột */
   .about__grid,
   .why-layout,
   .news-featured,
@@ -2406,11 +2547,13 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     scroll-snap-align: start;
   }
 
-  /* Marquee trang Giới thiệu chuyển sang lưới 3 cột tĩnh */
+  /* Marquee đối tác chuyển sang lưới 3 cột tĩnh gọn */
   .partners-marquee {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 14px;
+    max-width: var(--container-max);
+    margin: 36px auto 0;
     padding: 0 20px;
   }
 
@@ -2432,10 +2575,6 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     min-width: 0;
     height: auto;
     aspect-ratio: 190 / 76;
-  }
-
-  .partners-marquee .partner-card__img {
-    object-fit: contain;
   }
 
   /* Footer tablet */
@@ -2646,14 +2785,14 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   }
 }
 
+/* Không đưa .partners-marquee__track vào đây để băng chuyền vẫn chạy bình thường */
 @media (prefers-reduced-motion: reduce) {
   .site-header::after,
   .hero__img,
   .cta-banner__btn,
   .cta-banner__btn::before,
   .cta-banner__btn::after,
-  .category-panel,
-  .partners-marquee__track {
+  .category-panel {
     animation: none !important;
   }
 
@@ -2662,14 +2801,14 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     display: none;
   }
 
-  .about__logo-img {
+  .about__logo-wrap img {
     transition: none;
   }
 }
 
 /* ==========================================================================
-     17. KEYFRAMES
-     ========================================================================== */
+         17. KEYFRAMES
+         ========================================================================== */
 @keyframes tech-header-scan {
   from {
     background-position: 200% 0;
@@ -2706,7 +2845,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     transform: translateX(0);
   }
   to {
-    transform: translateX(calc(-50% - 8px));
+    transform: translateX(calc(-50% - 10px));
   }
 }
 
