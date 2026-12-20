@@ -23,7 +23,7 @@
       content="Kiến tạo hệ sinh thái robot dịch vụ và tự động hóa toàn diện cho doanh nghiệp."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./assets/images/hero-banner.jpg" />
+    <meta property="og:image" content="./assets/images/hero-banner.png" />
 
     <!-- Google Fonts: Be Vietnam Pro -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +33,7 @@
       rel="stylesheet"
     />
 
-    <!-- CSS thuần -->
+    <!-- CSS thuần dùng chung 3 trang -->
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
@@ -42,7 +42,6 @@
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
       <div class="container header__inner">
-        <!-- Logo -->
         <a
           href="./index.html"
           class="header__logo"
@@ -51,20 +50,25 @@
           <img
             src="./assets/images/logo-digicorp.png"
             alt="Logo Digicorp Digital Life"
-            width="150"
-            height="48"
+            width="170"
+            height="54"
             class="header__logo-img"
           />
         </a>
 
-        <!-- Menu Desktop -->
         <nav class="header__nav" aria-label="Điều hướng chính">
-          <a href="./index.html" class="nav-link nav-link--active">Trang chủ</a>
+          <a
+            href="./index.html"
+            class="nav-link nav-link--active"
+            aria-current="page"
+            >Trang chủ</a
+          >
           <a href="./about.html" class="nav-link">Giới thiệu</a>
 
+          <!-- Dùng <a> để bấm nhảy thẳng sang products.html, rê chuột mở dropdown -->
           <div class="nav-dropdown">
-            <button
-              type="button"
+            <a
+              href="./products.html"
               class="nav-link nav-dropdown__toggle"
               aria-haspopup="true"
             >
@@ -81,14 +85,20 @@
                   clip-rule="evenodd"
                 />
               </svg>
-            </button>
+            </a>
             <div class="nav-dropdown__menu">
-              <a href="#products" class="nav-dropdown__item">Robot phục vụ</a>
-              <a href="#products" class="nav-dropdown__item">Robot giao hàng</a>
-              <a href="#products" class="nav-dropdown__item"
+              <a href="./products.html" class="nav-dropdown__item"
+                >Robot phục vụ</a
+              >
+              <a href="./products.html" class="nav-dropdown__item"
+                >Robot giao hàng</a
+              >
+              <a href="./products.html" class="nav-dropdown__item"
                 >Robot tự hành AMR</a
               >
-              <a href="#products" class="nav-dropdown__item">Robot vệ sinh</a>
+              <a href="./products.html" class="nav-dropdown__item"
+                >Robot vệ sinh</a
+              >
             </div>
           </div>
 
@@ -96,8 +106,8 @@
           <a href="#why-choose-us" class="nav-link">Dịch vụ</a>
 
           <div class="nav-dropdown">
-            <button
-              type="button"
+            <a
+              href="#news"
               class="nav-link nav-dropdown__toggle"
               aria-haspopup="true"
             >
@@ -114,7 +124,7 @@
                   clip-rule="evenodd"
                 />
               </svg>
-            </button>
+            </a>
             <div class="nav-dropdown__menu">
               <a href="#news" class="nav-dropdown__item">Tin tức nổi bật</a>
               <a href="#news" class="nav-dropdown__item">Ứng dụng robot</a>
@@ -125,15 +135,14 @@
           <a href="#footer" class="nav-link">Liên hệ</a>
         </nav>
 
-        <!-- Ngôn ngữ & Menu Mobile -->
         <div class="header__actions">
           <div class="lang-switcher" aria-label="Chọn ngôn ngữ">
             <a href="?lang=vi" class="lang-switcher__link" title="Tiếng Việt">
               <img
                 src="./assets/images/flag-vi.png"
                 alt="Tiếng Việt"
-                width="24"
-                height="16"
+                width="30"
+                height="20"
                 class="lang-switcher__img"
               />
             </a>
@@ -145,8 +154,8 @@
               <img
                 src="./assets/images/flag-en.png"
                 alt="English"
-                width="24"
-                height="16"
+                width="30"
+                height="20"
                 class="lang-switcher__img"
               />
             </a>
@@ -175,7 +184,7 @@
               <ul class="mobile-menu__list">
                 <li>
                   <a
-                    href="#hero"
+                    href="./index.html"
                     class="mobile-menu__link mobile-menu__link--active"
                     >Trang chủ</a
                   >
@@ -186,7 +195,9 @@
                   >
                 </li>
                 <li>
-                  <a href="#products" class="mobile-menu__link">Sản phẩm</a>
+                  <a href="./products.html" class="mobile-menu__link"
+                    >Sản phẩm</a
+                  >
                 </li>
                 <li>
                   <a href="#solutions" class="mobile-menu__link">Giải pháp</a>
@@ -205,8 +216,11 @@
 
     <!-- ==================== MAIN ==================== -->
     <main id="main-content">
-      <!-- 1. HERO -->
+      <!-- 1. HERO (nền ảnh full, <h1> ẩn cho SEO & accessibility) -->
       <section id="hero" class="hero" aria-labelledby="hero-heading">
+        <h1 id="hero-heading" class="sr-only">
+          Digicorp Robotics - Tiên phong giải pháp robot thông minh
+        </h1>
         <img
           src="./assets/images/hero-banner.png"
           alt="Hệ sinh thái robot dịch vụ thông minh Digicorp Robotics"
@@ -247,7 +261,6 @@
               hàng trong kỷ nguyên công nghiệp 4.0.
             </p>
 
-            <!-- COMPONENT: stat-item (Copy khối .stat-item để thêm chỉ số) -->
             <dl class="stats-grid">
               <div class="stat-item">
                 <dt class="stat-item__value">500<sup>+</sup></dt>
@@ -273,7 +286,7 @@
       <!-- 3. CÁC GIẢI PHÁP -->
       <section
         id="solutions"
-        class="section section--alt"
+        class="section"
         aria-labelledby="solutions-heading"
       >
         <div class="container">
@@ -283,93 +296,91 @@
           </h2>
 
           <div class="solutions-grid">
-            <!-- COMPONENT: solution-card (thêm .solution-card--featured cho thẻ hiện overlay mặc định) -->
+            <!-- Giải pháp 1: Nhà máy -->
             <article class="solution-card">
-              <!-- Ảnh nền full card (288x320) -->
               <img
                 src="./assets/images/solutions/factory.png"
                 alt="Giải pháp robot cho nhà máy thông minh"
                 loading="lazy"
                 class="solution-card__bg"
               />
-
-              <!-- Lớp phủ mờ + chữ hiện ra khi hover -->
               <div class="solution-card__overlay">
                 <p class="solution-card__desc">
-                  Robot tự hành AMR đang trở thành một trong những giải pháp nổi
-                  bật trong quá trình tự động hóa hoạt động vận chuyển nội bộ.
+                  Robot tự hành AMR giúp tự động hóa vận chuyển nội bộ, tối ưu
+                  luồng hàng và nâng cao năng suất tại nhà máy, kho vận.
                 </p>
-                <a href="#footer" class="btn btn--white">Khám phá ngay</a>
+                <a href="./products.html" class="btn btn--white"
+                  >Khám phá ngay</a
+                >
               </div>
             </article>
 
-            <!-- COMPONENT: solution-card (thêm .solution-card--featured cho thẻ hiện overlay mặc định) -->
+            <!-- Giải pháp 2: Nhà hàng -->
             <article class="solution-card">
-              <!-- Ảnh nền full card (288x320) -->
+              <!-- TODO: Đổi src sang ảnh nhà hàng thật (vd: restaurant.png) khi đã có file -->
               <img
                 src="./assets/images/solutions/factory.png"
-                alt="Giải pháp robot cho nhà máy thông minh"
+                alt="Giải pháp robot cho nhà hàng thông minh"
                 loading="lazy"
                 class="solution-card__bg"
               />
-
-              <!-- Lớp phủ mờ + chữ hiện ra khi hover -->
               <div class="solution-card__overlay">
                 <p class="solution-card__desc">
-                  Robot tự hành AMR đang trở thành một trong những giải pháp nổi
-                  bật trong quá trình tự động hóa hoạt động vận chuyển nội bộ.
+                  Robot phục vụ thông minh hỗ trợ bưng bê, dẫn bàn và mang lại
+                  trải nghiệm hiện đại cho nhà hàng, khách sạn và chuỗi F&amp;B.
                 </p>
-                <a href="#footer" class="btn btn--white">Khám phá ngay</a>
+                <a href="./products.html" class="btn btn--white"
+                  >Khám phá ngay</a
+                >
               </div>
             </article>
 
-            <!-- COMPONENT: solution-card (thêm .solution-card--featured cho thẻ hiện overlay mặc định) -->
+            <!-- Giải pháp 3: Tòa nhà -->
             <article class="solution-card">
-              <!-- Ảnh nền full card (288x320) -->
               <img
                 src="./assets/images/solutions/building.png"
-                alt="Giải pháp robot cho nhà máy thông minh"
+                alt="Giải pháp robot cho tòa nhà thông minh"
                 loading="lazy"
                 class="solution-card__bg"
               />
-
-              <!-- Lớp phủ mờ + chữ hiện ra khi hover -->
               <div class="solution-card__overlay">
                 <p class="solution-card__desc">
-                  Robot tự hành AMR đang trở thành một trong những giải pháp nổi
-                  bật trong quá trình tự động hóa hoạt động vận chuyển nội bộ.
+                  Tích hợp thang máy, giao nhận bưu kiện nội bộ và hỗ trợ đón
+                  tiếp khách tham quan tự động 24/7 cho cao ốc và trung tâm
+                  thương mại.
                 </p>
-                <a href="#footer" class="btn btn--white">Khám phá ngay</a>
+                <a href="./products.html" class="btn btn--white"
+                  >Khám phá ngay</a
+                >
               </div>
             </article>
 
-            <!-- COMPONENT: solution-card (thêm .solution-card--featured cho thẻ hiện overlay mặc định) -->
+            <!-- Giải pháp 4: Vệ sinh -->
             <article class="solution-card">
-              <!-- Ảnh nền full card (288x320) -->
               <img
                 src="./assets/images/solutions/cleaner.png"
-                alt="Giải pháp robot cho nhà máy thông minh"
+                alt="Giải pháp robot vệ sinh thông minh"
                 loading="lazy"
                 class="solution-card__bg"
               />
-
-              <!-- Lớp phủ mờ + chữ hiện ra khi hover -->
               <div class="solution-card__overlay">
                 <p class="solution-card__desc">
-                  Robot tự hành AMR đang trở thành một trong những giải pháp nổi
-                  bật trong quá trình tự động hóa hoạt động vận chuyển nội bộ.
+                  Robot chà sàn, hút bụi công nghiệp tự động lập lịch làm sạch,
+                  tránh vật cản chính xác và tự quay về trạm sạc pin.
                 </p>
-                <a href="#footer" class="btn btn--white">Khám phá ngay</a>
+                <a href="./products.html" class="btn btn--white"
+                  >Khám phá ngay</a
+                >
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 4. SẢN PHẨM NỔI BẬT -->
+      <!-- 4. SẢN PHẨM NỔI BẬT (Slider thuần CSS) -->
       <section
         id="products"
-        class="section products-section"
+        class="section section--alt products-section"
         aria-labelledby="products-heading"
       >
         <div class="container">
@@ -378,7 +389,6 @@
             <span class="text-orange">ROBOTICS</span>
           </h2>
 
-          <!-- Radio điều khiển slide thuần CSS -->
           <input
             type="radio"
             name="product-slide"
@@ -400,12 +410,10 @@
           />
 
           <div class="products-wrapper">
-            <!-- Khung cắt chỉ hiện 4 thẻ trên desktop -->
             <div class="products-viewport">
               <div class="products-track">
-                <!-- COMPONENT: product-card -->
                 <article class="product-card">
-                  <a href="#footer" class="product-card__link">
+                  <a href="./products.html" class="product-card__link">
                     <div class="product-card__media">
                       <span class="badge">KEENON</span>
                       <img
@@ -428,7 +436,7 @@
                 </article>
 
                 <article class="product-card">
-                  <a href="#footer" class="product-card__link">
+                  <a href="./products.html" class="product-card__link">
                     <div class="product-card__media">
                       <span class="badge">KEENON</span>
                       <img
@@ -451,7 +459,7 @@
                 </article>
 
                 <article class="product-card">
-                  <a href="#footer" class="product-card__link">
+                  <a href="./products.html" class="product-card__link">
                     <div class="product-card__media">
                       <span class="badge">KEENON</span>
                       <img
@@ -474,7 +482,7 @@
                 </article>
 
                 <article class="product-card">
-                  <a href="#footer" class="product-card__link">
+                  <a href="./products.html" class="product-card__link">
                     <div class="product-card__media">
                       <span class="badge">KEENON</span>
                       <img
@@ -496,9 +504,9 @@
                   </a>
                 </article>
 
-                <!-- Sản phẩm mẫu thứ 5 (đổi tên và đường dẫn ảnh thật của bạn) -->
+                <!-- TODO: Thay tên và ảnh thật cho sản phẩm 5 & 6 -->
                 <article class="product-card">
-                  <a href="#footer" class="product-card__link">
+                  <a href="./products.html" class="product-card__link">
                     <div class="product-card__media">
                       <span class="badge">KEENON</span>
                       <img
@@ -519,9 +527,8 @@
                   </a>
                 </article>
 
-                <!-- Sản phẩm mẫu thứ 6 (đổi tên và đường dẫn ảnh thật của bạn) -->
                 <article class="product-card">
-                  <a href="#footer" class="product-card__link">
+                  <a href="./products.html" class="product-card__link">
                     <div class="product-card__media">
                       <span class="badge">KEENON</span>
                       <img
@@ -544,9 +551,7 @@
               </div>
             </div>
 
-            <!-- Cặp mũi tên trái / phải xoay vòng theo từng slide -->
             <div class="products-arrows">
-              <!-- Khi đang ở vị trí 1 -->
               <label
                 for="prod-slide-3"
                 class="products-arrow products-arrow--prev arrow-for-1"
@@ -586,7 +591,6 @@
                 </svg>
               </label>
 
-              <!-- Khi đang ở vị trí 2 -->
               <label
                 for="prod-slide-1"
                 class="products-arrow products-arrow--prev arrow-for-2"
@@ -626,7 +630,6 @@
                 </svg>
               </label>
 
-              <!-- Khi đang ở vị trí 3 -->
               <label
                 for="prod-slide-2"
                 class="products-arrow products-arrow--prev arrow-for-3"
@@ -668,7 +671,6 @@
             </div>
           </div>
 
-          <!-- Dots bấm chuyển trực tiếp -->
           <div class="dots" role="group" aria-label="Chọn vị trí sản phẩm">
             <label
               for="prod-slide-1"
@@ -701,9 +703,8 @@
             <span class="text-orange">ROBOTICS</span>
           </h2>
 
-          <!-- COMPONENT: partner-card (Copy khối .partner-card để thêm logo) -->
           <div class="partners-grid">
-            <!-- Hàng 1 -->
+            <!-- Hàng 1 (TODO: thay hàng 2 & 3 bằng logo đối tác khác nếu cần) -->
             <div class="partner-card">
               <img
                 src="./assets/images/partners/golden-gate.png"
@@ -856,7 +857,7 @@
         </div>
       </section>
 
-      <!-- 6. VÌ SAO NÊN CHỌN -->
+      <!-- 6. VÌ SAO NÊN CHỌN (Danh sách liệt kê tĩnh 01 - 06) -->
       <section
         id="why-choose-us"
         class="section section--alt why-section"
@@ -868,20 +869,6 @@
             <span class="text-orange">ROBOTICS?</span>
           </h2>
 
-          <!-- Radio chuyển tab thuần CSS -->
-          <input
-            type="radio"
-            name="why-tab"
-            id="why-1"
-            class="sr-only"
-            checked
-          />
-          <input type="radio" name="why-tab" id="why-2" class="sr-only" />
-          <input type="radio" name="why-tab" id="why-3" class="sr-only" />
-          <input type="radio" name="why-tab" id="why-4" class="sr-only" />
-          <input type="radio" name="why-tab" id="why-5" class="sr-only" />
-          <input type="radio" name="why-tab" id="why-6" class="sr-only" />
-
           <div class="why-layout">
             <div class="why-showcase">
               <img
@@ -889,80 +876,43 @@
                 alt="Giải pháp tối ưu theo nhu cầu doanh nghiệp"
                 loading="lazy"
                 class="why-showcase__img"
-                data-tab="1"
-              />
-              <img
-                src="./assets/images/why-choose/showcase-02.png"
-                alt="Công nghệ tiên tiến từ các thương hiệu hàng đầu"
-                loading="lazy"
-                class="why-showcase__img"
-                data-tab="2"
-              />
-              <img
-                src="./assets/images/why-choose/showcase-03.png"
-                alt="Tối ưu chi phí và nguồn lực"
-                loading="lazy"
-                class="why-showcase__img"
-                data-tab="3"
-              />
-              <img
-                src="./assets/images/why-choose/showcase-04.png"
-                alt="Hỗ trợ tận tâm và lâu dài"
-                loading="lazy"
-                class="why-showcase__img"
-                data-tab="4"
-              />
-              <img
-                src="./assets/images/why-choose/showcase-05.png"
-                alt="Chuyên môn sâu về Robotics và Automation"
-                loading="lazy"
-                class="why-showcase__img"
-                data-tab="5"
-              />
-              <img
-                src="./assets/images/why-choose/showcase-06.png"
-                alt="Hướng đến hiệu quả và giá trị bền vững"
-                loading="lazy"
-                class="why-showcase__img"
-                data-tab="6"
               />
             </div>
 
-            <!-- COMPONENT: why-card -->
-            <div class="why-grid">
-              <label for="why-1" class="why-card">
+            <ol class="why-grid">
+              <li class="why-card">
                 <span class="why-card__num">01</span>
                 <span class="why-card__text"
                   >Giải pháp tối ưu theo nhu cầu doanh nghiệp</span
                 >
-              </label>
-              <label for="why-2" class="why-card">
+              </li>
+              <li class="why-card">
                 <span class="why-card__num">02</span>
                 <span class="why-card__text"
                   >Công nghệ tiên tiến từ các thương hiệu hàng đầu</span
                 >
-              </label>
-              <label for="why-3" class="why-card">
+              </li>
+              <li class="why-card">
                 <span class="why-card__num">03</span>
                 <span class="why-card__text">Tối ưu chi phí và nguồn lực</span>
-              </label>
-              <label for="why-4" class="why-card">
+              </li>
+              <li class="why-card">
                 <span class="why-card__num">04</span>
                 <span class="why-card__text">Hỗ trợ tận tâm và lâu dài</span>
-              </label>
-              <label for="why-5" class="why-card">
+              </li>
+              <li class="why-card">
                 <span class="why-card__num">05</span>
                 <span class="why-card__text"
                   >Chuyên môn sâu về Robotics và Automation</span
                 >
-              </label>
-              <label for="why-6" class="why-card">
+              </li>
+              <li class="why-card">
                 <span class="why-card__num">06</span>
                 <span class="why-card__text"
                   >Hướng đến hiệu quả và giá trị bền vững</span
                 >
-              </label>
-            </div>
+              </li>
+            </ol>
           </div>
         </div>
       </section>
@@ -972,7 +922,6 @@
         <div class="container">
           <h2 id="news-heading" class="section-heading">TIN TỨC NỔI BẬT</h2>
 
-          <!-- Bài viết nổi bật -->
           <article class="news-featured">
             <div class="news-featured__content">
               <h3 class="news-featured__title">
@@ -1018,9 +967,7 @@
             </div>
           </article>
 
-          <!-- Lưới bài viết phụ -->
           <div class="news-grid">
-            <!-- Bài 1 -->
             <article class="news-card">
               <div class="news-card__media">
                 <img
@@ -1063,7 +1010,6 @@
               </div>
             </article>
 
-            <!-- Bài 2 -->
             <article class="news-card">
               <div class="news-card__media">
                 <img
@@ -1090,8 +1036,7 @@
               <div class="news-card__body">
                 <h3 class="news-card__title">
                   <a href="#footer"
-                    >Quy Trình Ứng Dụng Robot Vận Chuyển Autoxing Vào Nhà Máy:
-                    ...</a
+                    >Quy Trình Ứng Dụng Robot Vận Chuyển Autoxing Vào Nhà Máy</a
                   >
                 </h3>
                 <p class="news-card__desc">
@@ -1107,7 +1052,6 @@
               </div>
             </article>
 
-            <!-- Bài 3 -->
             <article class="news-card">
               <div class="news-card__media">
                 <img
@@ -1134,8 +1078,8 @@
               <div class="news-card__body">
                 <h3 class="news-card__title">
                   <a href="#footer"
-                    >Đánh Giá Robot Vận Chuyển Autoxing: Giải Pháp Nâng Cao
-                    ...</a
+                    >Đánh Giá Robot Vận Chuyển Autoxing: Giải Pháp Nâng Cao Hiệu
+                    Suất</a
                   >
                 </h3>
                 <p class="news-card__desc">
@@ -1151,7 +1095,6 @@
               </div>
             </article>
 
-            <!-- Bài 4 -->
             <article class="news-card">
               <div class="news-card__media">
                 <img
@@ -1179,7 +1122,7 @@
                 <h3 class="news-card__title">
                   <a href="#footer"
                     >Digicorp Đồng Hành Cùng Sở Du Lịch Hà Nội Thúc Đẩy Du Lịch
-                    ...</a
+                    Thông Minh</a
                   >
                 </h3>
                 <p class="news-card__desc">
@@ -1196,7 +1139,6 @@
             </article>
           </div>
 
-          <!-- Mô tả SEO mờ dần + nút Xem tất cả -->
           <div class="seo-note">
             <p class="seo-note__text">
               DigiCorp chuyên cung cấp robot tự hành và các giải pháp tự động
@@ -1230,10 +1172,9 @@
       </section>
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
+    <!-- ==================== FOOTER (đồng bộ 3 trang) ==================== -->
     <footer id="footer" class="site-footer">
       <div class="container footer__grid">
-        <!-- Cột 1: Logo & Mạng xã hội -->
         <div class="footer__col">
           <a href="#hero" class="footer__logo" aria-label="Digicorp Robotics">
             <img
@@ -1284,7 +1225,6 @@
           </div>
         </div>
 
-        <!-- Cột 2: Địa chỉ -->
         <div class="footer__col">
           <h3 class="footer__title">Công ty Cổ phần Digicorp</h3>
           <ul class="info-list">
@@ -1303,7 +1243,8 @@
               </svg>
               <div>
                 <strong class="info-list__label">Địa chỉ thuế:</strong>
-                <span>39/91, Trần Duy Hưng, Yên Hòa, Hà Nội</span>
+                <!-- TODO: Kiểm tra lại số nhà trên Figma (36/91 hay 39/91) -->
+                <span>36/91, Trần Duy Hưng, Yên Hòa, Hà Nội</span>
               </div>
             </li>
             <li class="info-list__item">
@@ -1363,7 +1304,6 @@
           </ul>
         </div>
 
-        <!-- Cột 3: Liên hệ -->
         <div class="footer__col">
           <h3 class="footer__title">Thông tin liên hệ</h3>
           <ul class="info-list">
@@ -1380,9 +1320,9 @@
               </svg>
               <div>
                 <strong class="info-list__label">Số điện thoại:</strong>
-                <!-- Kiểm tra lại số điện thoại gốc trên thiết kế -->
-                <a href="tel:+84821725399" class="info-list__link"
-                  >(+84) 821 725 399</a
+                <!-- TODO: Kiểm tra lại số điện thoại gốc (901 hay 821) cho khớp cả 3 trang -->
+                <a href="tel:+84901725399" class="info-list__link"
+                  >(+84) 901 725 399</a
                 >
               </div>
             </li>

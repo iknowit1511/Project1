@@ -1,11 +1,33 @@
 /* ==========================================================================
-   1. BIẾN TÙY CHỈNH NHANH (Sửa ở đây để đổi toàn trang)
+   DIGICORP ROBOTICS - MAIN STYLESHEET
+   --------------------------------------------------------------------------
+   BẢN ĐỒ TÌM NHANH KHI CẦN SỬA LỖI (Ctrl + F theo số mục):
+   1.  BIẾN TOÀN CỤC           -> Đổi màu, font, bo góc, chiều rộng khung
+   2.  RESET & BASE            -> Reset margin, khóa tràn ngang, sr-only
+   3.  LAYOUT & MÀU NỀN        -> .container, bản đồ màu nền từng section
+   4.  UI DÙNG CHUNG           -> .btn (vệt sáng), .badge, .dots
+   5.  HEADER & MENU           -> Gạch chân hover/active, dropdown, mobile menu
+   6.  HERO BANNER             -> Ảnh banner full trang chủ & giới thiệu
+   7.  GIỚI THIỆU & CHỈ SỐ     -> .about__logo-img (hover scale), .stat-item
+   8.  GIẢI PHÁP               -> .solution-card (overlay mờ + hover)
+   9.  SẢN PHẨM & SLIDER       -> .product-card, mũi tên, radio slide
+   10. ĐỐI TÁC                 -> .partners-grid (index), .partner-card
+   11. VÌ SAO NÊN CHỌN         -> .why-card tĩnh (chữ số gradient)
+   12. TIN TỨC                 -> .news-featured, .news-card, .seo-note
+   13. FOOTER                  -> .footer__grid, .social-list, .info-list
+   14. TRANG PRODUCTS          -> Breadcrumb, 4 tab danh mục, xem thêm/thu gọn
+   15. TRANG ABOUT             -> Timeline, bento, marquee đối tác, CTA neon
+   16. RESPONSIVE & MOTION     -> Tablet (≤1024px), Mobile (≤640px), reduce-motion
+   17. KEYFRAMES               -> Toàn bộ animation dùng chung
+   ========================================================================== */
+
+/* ==========================================================================
+   1. BIẾN TOÀN CỤC (Sửa ở đây để đổi đồng bộ cả 3 trang)
    ========================================================================== */
 :root {
   /* Màu thương hiệu */
   --color-blue: #0284c7;
   --color-blue-dark: #0369a1;
-  --color-blue-deep: #005bb5;
   --color-blue-sky: #0ea5e9;
   --color-blue-light: #e8f4fd;
   --color-blue-soft: #edf5fc;
@@ -17,7 +39,7 @@
   --color-text-muted: #475569;
   --color-text-light: #94a3b8;
   --color-bg: #ffffff;
-  --color-bg-alt: #ecf7ff;
+  --color-bg-alt: #f8fcff; /* Chỉnh mã hex Figma tại đây (vd: #f6f9fc) */
   --color-border: #e2e8f0;
   --color-border-soft: #f1f5f9;
 
@@ -35,10 +57,6 @@
   --shadow-card: 0 6px 22px rgba(2, 132, 199, 0.1);
 }
 
-input[type="radio"].sr-only,
-input[type="checkbox"].sr-only {
-  display: none;
-}
 /* ==========================================================================
      2. RESET & BASE
      ========================================================================== */
@@ -52,9 +70,15 @@ input[type="checkbox"].sr-only {
 
 html {
   scroll-behavior: smooth;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip; /* Giữ position: sticky của header hoạt động */
 }
 
 body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: var(--font-sans);
   color: var(--color-text);
   background-color: var(--color-bg);
@@ -62,7 +86,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ảnh luôn trong suốt, không thêm nền xám phía sau */
 img {
   display: block;
   max-width: 100%;
@@ -89,6 +112,12 @@ button {
 ::selection {
   background: var(--color-blue);
   color: #ffffff;
+}
+
+/* Ẩn hoàn toàn radio/checkbox điều khiển tab & slider thuần CSS */
+input[type="radio"].sr-only,
+input[type="checkbox"].sr-only {
+  display: none;
 }
 
 .sr-only {
@@ -120,8 +149,14 @@ button {
 }
 
 /* ==========================================================================
-     3. LAYOUT & REUSABLE UI COMPONENTS
+     3. LAYOUT & BẢN ĐỒ MÀU NỀN TỪNG SECTION (Chỉnh xen kẽ trắng/nhạt tại đây)
      ========================================================================== */
+.site-header,
+main,
+.section {
+  width: 100%;
+}
+
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -138,12 +173,54 @@ button {
   background-color: var(--color-bg-alt);
 }
 
-.section--alt:has(#activities-heading) {
+.section--bordered {
+  border-top: 1px solid var(--color-border-soft);
+}
+
+/* Cho phép con của grid/flex co gọn, không gây tràn ngang trên mobile */
+.about__grid > *,
+.why-layout > *,
+.news-featured > *,
+.capability-grid > *,
+.footer__grid > * {
+  min-width: 0;
+}
+
+/* --- Bản đồ màu nền riêng từng trang --- */
+/* Trang chủ (index.html): #about & #products nhạt, #solutions trắng */
+#about,
+#products {
+  background-color: var(--color-bg-alt);
+}
+
+#solutions {
   background-color: var(--color-bg);
 }
 
-.section--bordered {
-  border-top: 1px solid var(--color-border-soft);
+/* Trang Giới thiệu (about.html): xen kẽ nhạt -> trắng */
+.about-overview,
+section:has(#capability-heading),
+.awards-section {
+  background-color: var(--color-bg-alt);
+}
+
+.timeline-section,
+.partners-marquee-section,
+section:has(#activities-heading) {
+  background-color: var(--color-bg);
+}
+
+/* Phủ nền nhạt tràn ngang cho thanh breadcrumb đầu trang about.html */
+main:has(.about-overview) > .container:has(> .breadcrumb) {
+  max-width: none;
+  padding: 0;
+  background-color: var(--color-bg-alt);
+}
+
+main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 20px 20px 16px;
 }
 
 .section-heading {
@@ -164,8 +241,12 @@ button {
   color: var(--color-orange);
 }
 
-/* Component: Nút bấm (.btn) */
+/* ==========================================================================
+     4. UI DÙNG CHUNG (.btn, .badge, .dots)
+     ========================================================================== */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -178,9 +259,39 @@ button {
     filter 0.2s ease;
 }
 
+/* Vệt sáng kính lướt ngang khi hover nút */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translateX(300%) skewX(-22deg);
+}
+
 .btn__icon {
   width: 14px;
   height: 14px;
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .btn__icon {
+  transform: translateX(3px);
 }
 
 .btn--primary {
@@ -219,11 +330,19 @@ button {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
+.btn--white::before {
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(14, 165, 233, 0.22) 50%,
+    transparent 100%
+  );
+}
+
 .btn--white:hover {
   background: var(--color-blue-light);
 }
 
-/* Component: Nhãn (.badge) */
 .badge {
   display: inline-block;
   padding: 4px 12px;
@@ -243,7 +362,11 @@ button {
   letter-spacing: 0;
 }
 
-/* Component: Dots phân trang (.dots) */
+.badge--soft {
+  background-color: var(--color-blue-light);
+  color: var(--color-blue);
+}
+
 .dots {
   display: flex;
   align-items: center;
@@ -259,15 +382,9 @@ button {
   background-color: #cbd5e1;
 }
 
-.dots__item--active {
-  width: 10px;
-  height: 10px;
-  background-color: var(--color-blue);
-}
-
 /* ==========================================================================
-   4. HEADER
-   ========================================================================== */
+     5. HEADER & MENU
+     ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
@@ -275,6 +392,29 @@ button {
   background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   box-shadow: var(--shadow-soft);
+}
+
+/* Dải sáng cyan chạy mảnh dọc mép dưới Header */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 132, 199, 0.25) 20%,
+    #00a8ff 45%,
+    #7dd3fc 50%,
+    #00a8ff 55%,
+    rgba(2, 132, 199, 0.25) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: tech-header-scan 5s linear infinite;
 }
 
 .header__inner {
@@ -306,22 +446,56 @@ button {
 }
 
 .nav-link {
+  position: relative;
   font-size: 15px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.015em;
   white-space: nowrap;
   color: #334155;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 
+/* Thanh gạch chân (mặc định ẩn: scaleX = 0) */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #00a8ff, var(--color-blue));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bù trừ padding: 12px 0 của toggle để gạch chân thẳng hàng với menu thường */
+.nav-dropdown__toggle::after {
+  bottom: 8px;
+}
+
+/* Bật chữ xanh cho mục hover, trang hiện tại, hoặc dropdown đang mở */
 .nav-link:hover,
-.nav-link--active {
+.nav-link--active,
+.nav-dropdown:hover > .nav-dropdown__toggle,
+.nav-dropdown:focus-within > .nav-dropdown__toggle {
   color: var(--color-blue);
 }
 
 .nav-link--active {
   font-weight: 700;
+}
+
+/* Bật thanh gạch chân:
+     - Hiện khi rê chuột: .nav-link:hover::after
+     - Hiện khi focus dropdown: .nav-dropdown:focus-within .nav-dropdown__toggle::after
+     - Nếu muốn giữ gạch chân ở trang đang chọn, thêm lại: , .nav-link--active::after */
+.nav-link:hover::after,
+.nav-dropdown:focus-within .nav-dropdown__toggle::after {
+  transform: scaleX(1);
 }
 
 /* Dropdown menu */
@@ -356,6 +530,7 @@ button {
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
+  pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
@@ -364,6 +539,7 @@ button {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  pointer-events: auto;
 }
 
 .nav-dropdown:hover .nav-dropdown__icon,
@@ -379,6 +555,10 @@ button {
   font-size: 15px;
   color: #334155;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-dropdown__label {
+  cursor: pointer;
 }
 
 .nav-dropdown__item:hover {
@@ -423,7 +603,7 @@ button {
   object-fit: cover;
 }
 
-/* Mobile menu (thuần HTML <details>) */
+/* Menu mobile (<details>) */
 .mobile-menu {
   display: none;
 }
@@ -458,6 +638,7 @@ button {
   top: 100%;
   left: 0;
   right: 0;
+  z-index: 50;
   padding: 12px 20px 20px;
   background: #ffffff;
   border-top: 1px solid var(--color-border-soft);
@@ -487,31 +668,34 @@ button {
 }
 
 /* ==========================================================================
-     5. HERO BANNER
+     6. HERO BANNER (Ôm sát theo đúng chiều cao ảnh thật)
      ========================================================================== */
 .hero {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  min-height: 560px;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  background: none;
   overflow: hidden;
-  background: linear-gradient(to bottom, #005eb8, #1c85d8, #b9dcf7);
+}
+
+.hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: tech-hero-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ==========================================================================
-     6. GIỚI THIỆU & COMPONENT .stat-item
+     7. GIỚI THIỆU & CHỈ SỐ (.stat-item)
      ========================================================================== */
-.about-section {
-  background-color: var(--color-bg-alt);
-}
-
 .about__grid {
   display: grid;
   grid-template-columns: 5fr 7fr;
   align-items: center;
   gap: 56px;
-  background-color: var(--color-bg-alt);
 }
 
 .about__logo-wrap {
@@ -526,6 +710,8 @@ button {
   max-width: 360px;
   height: auto;
   object-fit: contain;
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
 .about__title {
@@ -549,10 +735,23 @@ button {
   margin-top: 32px;
 }
 
-/* Component: stat-item */
 .stat-item {
+  position: relative;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--color-border);
+}
+
+.stat-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-blue), #38bdf8, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stat-item__value {
@@ -560,6 +759,7 @@ button {
   font-weight: 800;
   line-height: 1.2;
   color: #0f172a;
+  transition: color 0.25s ease;
 }
 
 .stat-item__value sup {
@@ -573,9 +773,17 @@ button {
   color: var(--color-text-muted);
 }
 
+.stat-item:hover::after {
+  transform: scaleX(1);
+}
+
+.stat-item:hover .stat-item__value {
+  color: var(--color-blue);
+}
+
 /* ==========================================================================
-   7. GIẢI PHÁP & COMPONENT .solution-card
-   ========================================================================== */
+     8. GIẢI PHÁP (.solution-card)
+     ========================================================================== */
 .solutions-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -590,19 +798,20 @@ button {
   overflow: hidden;
   background-color: var(--color-blue-sky);
   box-shadow: var(--shadow-card);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
 }
 
-/* Ảnh nền phủ kín toàn bộ thẻ */
 .solution-card__bg {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Lớp phủ xanh bán trong suốt + blur mờ ảnh nền phía sau */
 .solution-card__overlay {
   position: absolute;
   inset: 0;
@@ -626,43 +835,58 @@ button {
   transition: opacity 0.25s ease;
 }
 
-/* Hiện nội dung khi di chuột hoặc focus bằng bàn phím */
+.solution-card__desc,
+.solution-card__overlay .btn {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solution-card__desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #f8fafc;
+}
+
+.solution-card:hover .solution-card__bg,
+.solution-card:focus-within .solution-card__bg {
+  transform: scale(1.08);
+}
+
 .solution-card:hover .solution-card__overlay,
 .solution-card:focus-within .solution-card__overlay {
   opacity: 1;
   pointer-events: auto;
 }
 
-.solution-card__title {
-  display: flex;
-  flex-direction: column;
-  font-size: 16.5px;
-  font-weight: 800;
-  line-height: 1.3;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+.solution-card:hover .solution-card__desc,
+.solution-card:focus-within .solution-card__desc {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.06s;
 }
 
-.solution-card__desc {
-  margin: 12px 0 18px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: #f8fafc;
+.solution-card:hover .solution-card__overlay .btn,
+.solution-card:focus-within .solution-card__overlay .btn {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.12s;
 }
 
 /* ==========================================================================
-   8. SẢN PHẨM & COMPONENT .product-card (Slider thuần CSS)
-   ========================================================================== */
+     9. SẢN PHẨM & SLIDER THUẦN CSS (.product-card)
+     ========================================================================== */
 .products-wrapper {
   position: relative;
   margin-top: 36px;
 }
 
-/* Chừa padding trên/dưới để đổ bóng khi hover thẻ không bị cắt */
+/* Chừa padding trên/dưới để bóng hover không bị cắt */
 .products-viewport {
   overflow: hidden;
   margin: 0 -12px;
-  padding: 8px 0 12px;
+  padding: 12px 0 18px;
 }
 
 .products-track {
@@ -682,11 +906,27 @@ button {
 .product-card__media {
   position: relative;
   aspect-ratio: 4 / 5;
-  padding: 0;
   border-radius: var(--radius-md);
   background-color: transparent;
   overflow: hidden;
-  transition: box-shadow 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+/* Vệt sáng kính chéo quét qua mặt ảnh */
+.product-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .product-card__img {
@@ -697,6 +937,7 @@ button {
   object-position: center;
   transition: transform 0.3s ease;
 }
+
 .product-card__media .badge {
   position: absolute;
   top: 12px;
@@ -704,8 +945,15 @@ button {
   z-index: 1;
 }
 
-.product-card:hover .product-card__media {
-  box-shadow: var(--shadow-card);
+.product-card:hover .product-card__media,
+.product-card:focus-within .product-card__media {
+  box-shadow: 0 0 0 1.5px rgba(14, 165, 233, 0.5),
+    0 12px 26px rgba(2, 132, 199, 0.18);
+}
+
+.product-card:hover .product-card__media::after,
+.product-card:focus-within .product-card__media::after {
+  transform: translateX(120%);
 }
 
 .product-card:hover .product-card__img {
@@ -742,7 +990,6 @@ button {
   color: var(--color-text-muted);
 }
 
-/* Mũi tên trái / phải */
 .products-arrow {
   position: absolute;
   top: 40%;
@@ -756,12 +1003,14 @@ button {
   border-radius: 50%;
   color: var(--color-blue);
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, box-shadow 0.25s ease,
+    transform 0.2s ease;
 }
 
 .products-arrow:hover {
   background-color: rgba(255, 255, 255, 0.9);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.35),
+    0 6px 18px rgba(2, 132, 199, 0.22);
   transform: translateY(-50%) scale(1.06);
 }
 
@@ -778,14 +1027,12 @@ button {
   height: 26px;
 }
 
-/* Dots bấm được */
 .products-section .dots__item {
   display: inline-block;
   cursor: pointer;
   transition: background-color 0.2s ease, width 0.2s ease, height 0.2s ease;
 }
 
-/* Di chuyển track theo từng nấc 1 thẻ (25%) */
 .products-section:has(#prod-slide-1:checked) .products-track {
   transform: translateX(0%);
 }
@@ -796,14 +1043,12 @@ button {
   transform: translateX(-50%);
 }
 
-/* Bật đúng cặp mũi tên trái/phải */
 .products-section:has(#prod-slide-1:checked) .arrow-for-1,
 .products-section:has(#prod-slide-2:checked) .arrow-for-2,
 .products-section:has(#prod-slide-3:checked) .arrow-for-3 {
   display: flex;
 }
 
-/* Bật trạng thái active cho dot tương ứng (bỏ class --active cứng nếu dùng lại) */
 .products-section:has(#prod-slide-1:checked) .dots__item[for="prod-slide-1"],
 .products-section:has(#prod-slide-2:checked) .dots__item[for="prod-slide-2"],
 .products-section:has(#prod-slide-3:checked) .dots__item[for="prod-slide-3"] {
@@ -812,7 +1057,6 @@ button {
   background-color: var(--color-blue);
 }
 
-/* Hỗ trợ viền focus khi thao tác bàn phím */
 .products-section:has(#prod-slide-1:focus-visible)
   .dots__item[for="prod-slide-1"],
 .products-section:has(#prod-slide-2:focus-visible)
@@ -824,7 +1068,7 @@ button {
 }
 
 /* ==========================================================================
-     9. ĐỐI TÁC & COMPONENT .partner-card
+     10. ĐỐI TÁC (.partner-card)
      ========================================================================== */
 .partners-grid {
   display: grid;
@@ -838,16 +1082,17 @@ button {
   align-items: center;
   justify-content: center;
   height: 80px;
-
   background-color: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
 .partner-card:hover {
-  border-color: rgba(2, 132, 199, 0.4);
-  box-shadow: var(--shadow-soft);
+  border-color: rgba(14, 165, 233, 0.55);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.14);
 }
 
 .partner-card__img {
@@ -859,7 +1104,7 @@ button {
 }
 
 /* ==========================================================================
-     10. VÌ SAO NÊN CHỌN & COMPONENT .why-card
+     11. VÌ SAO NÊN CHỌN (.why-card — danh sách liệt kê tĩnh 01 - 06)
      ========================================================================== */
 .why-layout {
   display: grid;
@@ -877,7 +1122,7 @@ button {
 }
 
 .why-showcase__img {
-  display: none;
+  display: block;
   width: 100%;
   height: 100%;
   aspect-ratio: 16 / 11;
@@ -888,31 +1133,37 @@ button {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .why-card {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  width: 100%;
   padding: 20px;
+  text-align: left;
   background-color: #ffffff;
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-soft);
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.why-card:hover {
-  background-color: var(--color-blue-light);
-  border-color: #bae6fd;
+  cursor: default;
 }
 
 .why-card__num {
+  align-self: flex-start; /* Giữ gradient gói gọn đúng trong 2 chữ số */
+  width: fit-content;
+  display: inline-block;
   font-size: 24px;
   font-weight: 800;
   line-height: 1.1;
-  color: var(--color-blue);
+  background: linear-gradient(180deg, #006be6 0%, #0ea5e9 60%, #c2e5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .why-card__text {
@@ -923,47 +1174,8 @@ button {
   color: var(--color-text-muted);
 }
 
-/* Chuyển tab ảnh & trạng thái active bằng CSS thuần */
-.why-section:has(#why-1:checked) .why-showcase__img[data-tab="1"],
-.why-section:has(#why-2:checked) .why-showcase__img[data-tab="2"],
-.why-section:has(#why-3:checked) .why-showcase__img[data-tab="3"],
-.why-section:has(#why-4:checked) .why-showcase__img[data-tab="4"],
-.why-section:has(#why-5:checked) .why-showcase__img[data-tab="5"],
-.why-section:has(#why-6:checked) .why-showcase__img[data-tab="6"] {
-  display: block;
-}
-
-.why-section:has(#why-1:checked) .why-card[for="why-1"],
-.why-section:has(#why-2:checked) .why-card[for="why-2"],
-.why-section:has(#why-3:checked) .why-card[for="why-3"],
-.why-section:has(#why-4:checked) .why-card[for="why-4"],
-.why-section:has(#why-5:checked) .why-card[for="why-5"],
-.why-section:has(#why-6:checked) .why-card[for="why-6"] {
-  background-color: var(--color-blue-light);
-  border-color: #bae6fd;
-}
-
-.why-section:has(#why-1:checked) .why-card[for="why-1"] .why-card__text,
-.why-section:has(#why-2:checked) .why-card[for="why-2"] .why-card__text,
-.why-section:has(#why-3:checked) .why-card[for="why-3"] .why-card__text,
-.why-section:has(#why-4:checked) .why-card[for="why-4"] .why-card__text,
-.why-section:has(#why-5:checked) .why-card[for="why-5"] .why-card__text,
-.why-section:has(#why-6:checked) .why-card[for="why-6"] .why-card__text {
-  color: var(--color-blue);
-}
-
-.why-section:has(#why-1:focus-visible) .why-card[for="why-1"],
-.why-section:has(#why-2:focus-visible) .why-card[for="why-2"],
-.why-section:has(#why-3:focus-visible) .why-card[for="why-3"],
-.why-section:has(#why-4:focus-visible) .why-card[for="why-4"],
-.why-section:has(#why-5:focus-visible) .why-card[for="why-5"],
-.why-section:has(#why-6:focus-visible) .why-card[for="why-6"] {
-  outline: 2px solid var(--color-blue);
-  outline-offset: 2px;
-}
-
 /* ==========================================================================
-     11. TIN TỨC & COMPONENT .news-card
+     12. TIN TỨC (.news-featured, .news-card, .seo-note)
      ========================================================================== */
 .news-featured {
   display: grid;
@@ -1012,12 +1224,15 @@ button {
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .news-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-card);
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.2),
+    0 12px 26px rgba(2, 132, 199, 0.14);
 }
 
 .news-card__media {
@@ -1053,8 +1268,7 @@ button {
   opacity: 0;
   transform: translateX(-4px);
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease,
-    color 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .news-card__arrow svg {
@@ -1062,11 +1276,12 @@ button {
   height: 14px;
 }
 
-/* Chỉ hiện mũi tên và đổi màu tiêu đề khi lia chuột hoặc focus */
 .news-card:hover .news-card__arrow,
 .news-card:focus-within .news-card__arrow {
   opacity: 1;
   transform: translateX(0);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25),
+    0 6px 16px rgba(2, 132, 199, 0.28);
 }
 
 .news-card__body {
@@ -1087,6 +1302,7 @@ button {
   color: #0f172a;
   transition: color 0.2s ease;
 }
+
 .news-card:hover .news-card__title,
 .news-card:focus-within .news-card__title {
   color: var(--color-blue);
@@ -1115,7 +1331,6 @@ button {
   color: var(--color-text-light);
 }
 
-/* Đoạn mô tả SEO mờ dần */
 .seo-note {
   margin-top: 48px;
   padding-top: 32px;
@@ -1137,8 +1352,8 @@ button {
 }
 
 /* ==========================================================================
-   12. FOOTER
-   ========================================================================== */
+     13. FOOTER
+     ========================================================================== */
 .site-footer {
   padding-top: 36px;
   background-color: var(--color-blue-soft);
@@ -1149,12 +1364,11 @@ button {
   display: grid;
   grid-template-columns: auto auto auto;
   justify-content: space-between;
+  align-items: start;
   gap: 36px;
   padding-bottom: 32px;
-  align-items: start;
 }
 
-/* Cột 1: logo lớn + icon căn giữa cân đối với chiều cao 2 cột bên cạnh */
 .footer__grid > .footer__col:first-child {
   display: flex;
   flex-direction: column;
@@ -1184,7 +1398,7 @@ button {
 
 .social-list__link {
   display: inline-flex;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
 }
 
 .social-list__link svg {
@@ -1195,13 +1409,14 @@ button {
 .social-list__text {
   font-size: 16px;
   font-weight: 800;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
 }
 
 .social-list__link:hover,
 .social-list__text:hover {
   color: var(--color-blue-dark);
   transform: scale(1.1);
+  filter: drop-shadow(0 4px 10px rgba(2, 132, 199, 0.35));
 }
 
 .footer__title {
@@ -1243,8 +1458,14 @@ button {
   color: var(--color-blue);
 }
 
+.info-list__link {
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
 .info-list__link:hover {
   color: var(--color-blue);
+  transform: translateX(2px);
 }
 
 .footer__bct {
@@ -1270,297 +1491,14 @@ button {
   );
 }
 
-/* Khóa tràn ngang mà không làm hỏng position: sticky của header */
-html,
-body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-.site-header,
-main,
-.section {
-  width: 100%;
-}
-
-/* Cho phép các cột grid/flex co gọn đúng khung màn hình nhỏ */
-.about__grid > *,
-.why-layout > *,
-.news-featured > *,
-.capability-grid > *,
-.footer__grid > * {
-  min-width: 0;
-}
-
-/* Reset sạch HERO: ôm sát theo chiều cao thật của ảnh, bỏ nền xanh thừa */
-.hero {
-  position: relative;
-  display: block;
-  width: 100%;
-  min-height: 0;
-  height: auto;
-  padding: 0;
-  background: none;
-  overflow: hidden;
-}
-
-.hero__img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 /* ==========================================================================
-   13. RESPONSIVE 
-   ========================================================================== */
-@media (max-width: 1180px) {
-  .header__nav {
-    gap: 20px;
-  }
-
-  .nav-link {
-    font-size: 13.5px;
-  }
-}
-
-@media (max-width: 1024px) {
-  /* Header: ẩn menu ngang, bật hamburger */
-  .header__inner {
-    height: 70px;
-    gap: 12px;
-  }
-
-  .header__logo-img {
-    height: 44px;
-    max-width: 165px;
-  }
-
-  .header__nav {
-    display: none;
-  }
-
-  .mobile-menu {
-    display: block;
-  }
-
-  .mobile-menu__nav {
-    z-index: 50;
-  }
-
-  /* Giới thiệu, Vì sao chọn, Tin tức nổi bật: xếp 1 cột */
-  .about__grid,
-  .why-layout,
-  .news-featured {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .about__logo-wrap {
-    padding: 8px 0;
-  }
-
-  .about__logo-img {
-    max-width: 260px;
-  }
-
-  .news-featured__media {
-    order: -1;
-  }
-
-  /* Lưới 2 cột cho tablet */
-  .solutions-grid,
-  .news-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .partners-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  /* Slider sản phẩm: chuyển sang vuốt ngang */
-  .products-arrows,
-  .products-arrow,
-  .products-section .dots {
-    display: none;
-  }
-
-  .products-viewport {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin: 0;
-    scrollbar-width: none;
-  }
-
-  .products-viewport::-webkit-scrollbar {
-    display: none;
-  }
-
-  .products-track {
-    transform: none !important;
-    gap: 16px;
-  }
-
-  .product-card {
-    flex: 0 0 calc((100% - 16px) / 2);
-    padding: 0;
-    scroll-snap-align: start;
-  }
-
-  /* Footer 2 cột trên, hàng logo trải ngang */
-  .footer__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 32px;
-  }
-
-  .footer__grid > .footer__col:first-child {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    justify-content: space-between;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(2, 132, 199, 0.14);
-  }
-
-  .footer__grid > .footer__col:first-child .social-list {
-    margin-top: 0;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    --section-py: 44px;
-  }
-
-  .container {
-    padding: 0 16px;
-  }
-
-  .section-heading {
-    font-size: 21px;
-  }
-
-  /* Header gọn vừa cả màn 320px - 390px */
-  .header__inner {
-    height: 64px;
-    gap: 10px;
-  }
-
-  .header__logo-img {
-    height: 38px;
-    max-width: 145px;
-  }
-
-  .header__actions {
-    gap: 8px;
-  }
-
-  .lang-switcher {
-    gap: 6px;
-  }
-
-  .lang-switcher__img {
-    width: 24px;
-    height: 16px;
-  }
-
-  .mobile-menu__toggle {
-    width: 38px;
-    height: 38px;
-  }
-
-  /* Giới thiệu: chữ dễ đọc, 4 chỉ số chia 2x2 */
-  .about__grid {
-    gap: 20px;
-  }
-
-  .about__logo-img {
-    max-width: 200px;
-  }
-
-  .about__title {
-    font-size: 19px;
-    line-height: 1.35;
-  }
-
-  .about__desc {
-    margin-top: 12px;
-    font-size: 14px;
-  }
-
-  .stats-grid {
-    gap: 16px 20px;
-    margin-top: 24px;
-  }
-
-  .stat-item__value {
-    font-size: 25px;
-  }
-
-  .stat-item__label {
-    font-size: 13px;
-  }
-
-  /* Các lưới xếp 1 cột trên điện thoại */
-  .solutions-grid,
-  .news-grid,
-  .why-grid,
-  .footer__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .product-card {
-    flex: 0 0 80%;
-  }
-
-  .partners-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .footer__grid {
-    gap: 24px;
-  }
-
-  .footer__grid > .footer__col:first-child {
-    grid-column: auto;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .footer__logo-img {
-    height: 64px;
-  }
-
-  .footer__title {
-    font-size: 16px;
-  }
-
-  .info-list {
-    font-size: 14.5px;
-  }
-
-  .footer__copyright {
-    font-size: 13px;
-  }
-}
-
-/* ==========================================================================
-   14. TRANG DANH MỤC SẢN PHẨM (products.html)
-   ========================================================================== */
-.nav-dropdown__label {
-  cursor: pointer;
-}
-
+     14. TRANG DANH MỤC SẢN PHẨM (products.html)
+     ========================================================================== */
 .products-page {
   padding-bottom: 72px;
   background-color: var(--color-bg);
 }
 
-/* Breadcrumb */
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -1587,7 +1525,12 @@ main,
   color: var(--color-blue);
 }
 
-/* Banner bo góc */
+.breadcrumb__current--show {
+  display: inline;
+  font-weight: 600;
+  color: var(--color-blue);
+}
+
 .category-banner {
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -1599,7 +1542,6 @@ main,
   height: auto;
 }
 
-/* 4 Tab danh mục */
 .category-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1621,18 +1563,19 @@ main,
   letter-spacing: 0.015em;
   color: var(--color-text-muted);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease,
-    color 0.2s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .category-tab:hover {
   border-color: #bae6fd;
   color: var(--color-blue);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.12);
 }
 
-/* Ẩn mặc định, chỉ hiện đúng panel & breadcrumb của radio đang chọn */
 .category-panel {
   display: none;
+  animation: tech-panel-fade 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .products-page:has(#cat-restaurant:checked)
@@ -1675,7 +1618,6 @@ main,
   outline-offset: 2px;
 }
 
-/* Đoạn giới thiệu mờ dần + nút Xem thêm / Thu gọn */
 .category-intro {
   position: relative;
   margin-top: 28px;
@@ -1719,6 +1661,10 @@ main,
   transition: transform 0.25s ease;
 }
 
+.category-intro__btn:hover .category-intro__arrow {
+  transform: translateY(2px);
+}
+
 .category-intro:has(.intro-toggle:checked) .category-intro__text {
   max-height: 600px;
   mask-image: none;
@@ -1741,12 +1687,17 @@ main,
   transform: rotate(180deg);
 }
 
+.category-intro:has(.intro-toggle:checked)
+  .category-intro__btn:hover
+  .category-intro__arrow {
+  transform: rotate(180deg) translateY(2px);
+}
+
 .category-intro:has(.intro-toggle:focus-visible) .category-intro__btn {
   outline: 2px solid var(--color-blue);
   outline-offset: 2px;
 }
 
-/* Tiêu đề & lưới/slider sản phẩm */
 .category-products {
   margin-top: 40px;
 }
@@ -1771,7 +1722,7 @@ main,
   padding: 0;
 }
 
-/* Slider thuần CSS riêng cho tab Robot nhà hàng */
+/* Slider riêng tab Robot nhà hàng */
 .cat-slider .products-arrow {
   display: none;
 }
@@ -1792,62 +1743,14 @@ main,
   display: flex;
 }
 
-/* Responsive trang sản phẩm */
-@media (max-width: 1024px) {
-  .category-tabs,
-  .category-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .cat-slider .products-arrows {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .products-page {
-    padding-bottom: 52px;
-  }
-
-  .category-tabs {
-    gap: 10px;
-  }
-
-  .category-tab {
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-
-  .category-heading {
-    font-size: 22px;
-  }
-
-  .category-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ==========================================================================
-   15. TRANG GIỚI THIỆU (about.html)
-   ========================================================================== */
-.breadcrumb__current--show {
-  display: inline;
-  font-weight: 600;
-  color: var(--color-blue);
-}
-
+     15. TRANG GIỚI THIỆU (about.html)
+     ========================================================================== */
 .about-overview {
   padding-top: 28px;
   padding-bottom: 48px;
-  background-color: var(--color-bg-alt);
 }
 
-.badge--soft {
-  background-color: var(--color-blue-light);
-  color: var(--color-blue);
-}
-
-/* Hành trình phát triển (2015 - 2026) */
 .timeline-section {
   padding-top: 32px;
 }
@@ -1873,9 +1776,11 @@ main,
 }
 
 .timeline-item__media {
+  position: relative;
   aspect-ratio: 1 / 1;
   border-radius: var(--radius-sm);
   overflow: hidden;
+  transition: box-shadow 0.3s ease;
 }
 
 .timeline-item__img {
@@ -1886,24 +1791,47 @@ main,
 }
 
 .timeline-item__desc {
+  position: relative;
   margin-top: 10px;
+  padding-top: 8px;
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--color-text-muted);
   transition: color 0.2s ease;
 }
 
-/* Chỉ đổi sang xanh khi lia chuột (không gắn cứng năm nào) */
+.timeline-item__desc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-blue), #38bdf8, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .timeline-item:hover .timeline-item__year,
 .timeline-item:hover .timeline-item__desc {
   color: var(--color-blue);
+}
+
+.timeline-item:hover .timeline-item__media {
+  box-shadow: 0 0 0 2px var(--color-blue-sky),
+    0 10px 24px rgba(2, 132, 199, 0.2);
 }
 
 .timeline-item:hover .timeline-item__img {
   transform: scale(1.06);
 }
 
-/* Khẳng định vị thế bằng năng lực (Bento + Bản đồ) */
+.timeline-item:hover .timeline-item__desc::before {
+  transform: scaleX(1);
+}
+
+/* Bento năng lực + Bản đồ */
 .capability-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -1927,6 +1855,7 @@ main,
   border-radius: var(--radius-md);
   overflow: hidden;
   background-color: #ffffff;
+  transition: box-shadow 0.3s ease;
 }
 
 .bento-item--p1 {
@@ -1958,6 +1887,7 @@ main,
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bento-item__logo {
@@ -1977,9 +1907,14 @@ main,
   max-width: 440px;
   height: auto;
   object-fit: contain;
+  transition: filter 0.35s ease;
 }
 
-/* Đối tác khách hàng (3 hàng chạy ngang liên tục) */
+.capability-map__img:hover {
+  filter: drop-shadow(0 8px 20px rgba(2, 132, 199, 0.24));
+}
+
+/* Marquee đối tác (căn giữa trong khung 1240px, chừa vùng đệm không cắt viền hover) */
 .partners-marquee-section {
   overflow: hidden;
 }
@@ -2035,65 +1970,9 @@ main,
   height: 76px;
 }
 
-@keyframes partner-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-50% - 8px));
-  }
-}
-
-@media (max-width: 1024px) {
-  .partners-marquee {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    padding: 0 20px;
-  }
-
-  /* Xóa ranh giới 3 hàng để các logo tự dồn đều thành 1 lưới liền mạch */
-  .partners-marquee__row,
-  .partners-marquee__track {
-    display: contents;
-    overflow: visible;
-    animation: none;
-    transform: none;
-  }
-
-  /* Ẩn các bản logo nhân đôi (chỉ desktop mới cần để nối vòng marquee) */
-  .partners-marquee .partner-card[aria-hidden="true"] {
-    display: none;
-  }
-
-  .partners-marquee .partner-card {
-    flex: none;
-    width: 100%;
-    min-width: 0;
-    height: auto;
-    aspect-ratio: 190 / 76; /* Giữ đúng tỉ lệ thẻ gốc, không bị cắt mép */
-  }
-
-  .partners-marquee .partner-card__img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-}
-
-/* Mobile (rộng từ 640px trở xuống): đổi sang lưới 2 cột cho logo đủ lớn dễ nhìn */
-@media (max-width: 640px) {
-  .partners-marquee {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    padding: 0 16px;
-  }
-}
-
-/* Được tin chọn bởi các thương hiệu hàng đầu */
+/* Chứng nhận & Giải thưởng */
 .awards-section {
   padding-top: 24px;
-  background-color: var(--color-bg-alt);
 }
 
 .awards-grid {
@@ -2108,15 +1987,28 @@ main,
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.3s ease;
 }
 
 .award-card__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Hoạt động nổi bật (3 cột) */
+.bento-item:not(.bento-item--logo):hover,
+.award-card:hover {
+  box-shadow: 0 0 0 1.5px rgba(14, 165, 233, 0.4),
+    0 12px 26px rgba(2, 132, 199, 0.16);
+}
+
+.bento-item:hover .bento-item__img,
+.award-card:hover .award-card__img {
+  transform: scale(1.05);
+}
+
+/* Hoạt động nổi bật */
 .activities-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2132,12 +2024,15 @@ main,
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .activity-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-card);
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.2),
+    0 12px 26px rgba(2, 132, 199, 0.14);
 }
 
 .activity-card__media {
@@ -2179,7 +2074,7 @@ main,
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 12px;
+  margin: 12px 0 14px;
 }
 
 .activity-card__date {
@@ -2187,30 +2082,60 @@ main,
   color: var(--color-text-light);
 }
 
+/* Link "Khám phá thêm" kèm gạch sáng cyan trượt từ trái sang phải */
 .activity-card__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 6px;
   margin-top: auto;
-  padding-top: 14px;
+  padding: 2px 0 4px;
   font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: var(--color-blue);
+  transition: color 0.25s ease;
+}
+
+.activity-card__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -5px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-blue), #38bdf8);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .activity-card__link svg {
   width: 16px;
   height: 16px;
-  transition: transform 0.2s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
 }
 
-.activity-card__link:hover svg {
-  transform: translateX(4px);
+.activity-card__link:hover,
+.activity-card__link:focus-visible {
+  color: var(--color-blue-dark);
 }
 
-/* CTA Banner cuối trang */
+.activity-card__link:hover::after,
+.activity-card__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.activity-card__link:hover svg,
+.activity-card__link:focus-visible svg {
+  transform: translateX(5px);
+  filter: drop-shadow(0 0 6px rgba(14, 165, 233, 0.55));
+}
+
+/* CTA Banner cuối trang (nút neon 2 tia sáng trắng) */
 .cta-banner {
   position: relative;
   padding: 68px 0;
@@ -2258,22 +2183,6 @@ main,
 }
 
 .cta-banner__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 28px;
-  padding: 14px 32px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(to right, #0088ff, #0ea5e9);
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  box-shadow: 0 8px 24px rgba(0, 136, 255, 0.4);
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-.cta-banner__btn {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -2283,8 +2192,7 @@ main,
   padding: 18px 46px;
   border: 2px solid #00a8ff;
   border-radius: var(--radius-pill);
-  background:
-      /* Ánh sáng cyan hắt nhẹ vào giữa mép trên & dưới */ radial-gradient(
+  background: radial-gradient(
       50% 60% at 50% 0%,
       rgba(0, 224, 255, 0.35) 0%,
       transparent 100%
@@ -2300,17 +2208,14 @@ main,
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  box-shadow:
-      /* Hào quang hắt ra ngoài */ 0 0 12px rgba(0, 174, 255, 0.75),
-    0 0 28px rgba(0, 119, 255, 0.55),
-    /* Ánh sáng hắt ngược vào trong viền */ inset 0 0 16px
-      rgba(0, 212, 255, 0.45),
+  box-shadow: 0 0 12px rgba(0, 174, 255, 0.75), 0 0 28px rgba(0, 119, 255, 0.55),
+    inset 0 0 16px rgba(0, 212, 255, 0.45),
     inset 0 1px 6px rgba(186, 230, 253, 0.35),
     inset 0 -1px 6px rgba(186, 230, 253, 0.35);
+  animation: tech-cta-breathe 3.2s ease-in-out infinite;
   transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.25s ease;
 }
 
-/* 2 vệt lóe sáng trắng-cyan nằm chính giữa cạnh trên và cạnh dưới */
 .cta-banner__btn::before,
 .cta-banner__btn::after {
   content: "";
@@ -2320,21 +2225,18 @@ main,
   height: 12px;
   transform: translateX(-50%);
   pointer-events: none;
-  background:
-      /* Điểm trắng sắc ở tâm */ radial-gradient(
+  background: radial-gradient(
       ellipse 16px 4px at 50% 50%,
       #ffffff 0%,
       rgba(165, 243, 252, 0.95) 45%,
       transparent 100%
     ),
-    /* Quầng sáng xanh cyan loang rộng */
-      radial-gradient(
-        ellipse 38% 100% at 50% 50%,
-        rgba(0, 224, 255, 0.65) 0%,
-        transparent 75%
-      ),
-    /* Đường sáng mảnh chạy ngang dọc theo border */
-      linear-gradient(
+    radial-gradient(
+      ellipse 38% 100% at 50% 50%,
+      rgba(0, 224, 255, 0.65) 0%,
+      transparent 75%
+    ),
+    linear-gradient(
         90deg,
         transparent 0%,
         rgba(0, 212, 255, 0.75) 28%,
@@ -2343,9 +2245,9 @@ main,
         transparent 100%
       )
       center / 100% 2px no-repeat;
+  animation: tech-flare-pulse 3.2s ease-in-out infinite;
 }
 
-/* Căn đúng tâm border 2px (nửa height 6px + nửa border 1px = 7px) */
 .cta-banner__btn::before {
   top: -7px;
 }
@@ -2354,12 +2256,17 @@ main,
   bottom: -7px;
 }
 
-/* Chỉnh mũi tên mảnh và thoáng hơn giống ảnh mẫu */
 .cta-banner__btn svg {
   width: 22px;
   height: 22px;
   stroke-width: 1.6;
   transition: transform 0.2s ease;
+}
+
+.cta-banner__btn:hover,
+.cta-banner__btn:hover::before,
+.cta-banner__btn:hover::after {
+  animation-play-state: paused;
 }
 
 .cta-banner__btn:hover {
@@ -2375,20 +2282,178 @@ main,
   transform: translateX(4px);
 }
 
-/* Responsive trang Giới thiệu */
+/* ==========================================================================
+     16. RESPONSIVE, HOVER CHỈ CHO CHUỘT & REDUCED MOTION
+     ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .about__logo-img:hover {
+    transform: scale(1.06);
+    filter: drop-shadow(0 8px 18px rgba(2, 132, 199, 0.16));
+  }
+
+  .solution-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1.5px rgba(14, 165, 233, 0.45),
+      0 14px 30px rgba(2, 132, 199, 0.24);
+  }
+
+  .product-card:hover .product-card__media {
+    transform: translateY(-3px);
+  }
+
+  .partner-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .header__nav {
+    gap: 20px;
+  }
+
+  .nav-link {
+    font-size: 13.5px;
+  }
+}
+
 @media (max-width: 1024px) {
+  /* Header */
+  .header__inner {
+    height: 70px;
+    gap: 12px;
+  }
+
+  .header__logo-img {
+    height: 44px;
+    max-width: 165px;
+  }
+
+  .header__nav {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  /* Lưới 1 cột cho khối lớn */
+  .about__grid,
+  .why-layout,
+  .news-featured,
+  .capability-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about__logo-wrap {
+    padding: 8px 0;
+  }
+
+  .about__logo-img {
+    max-width: 260px;
+  }
+
+  .news-featured__media {
+    order: -1;
+  }
+
+  /* Lưới 2 cột tablet */
+  .solutions-grid,
+  .news-grid,
+  .category-tabs,
+  .category-grid,
+  .activities-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
   .timeline-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px 16px;
   }
 
-  .capability-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .partners-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .activities-grid {
-    grid-template-columns: repeat(2, 1fr);
+  /* Slider sản phẩm chuyển sang vuốt ngang */
+  .products-arrows,
+  .products-arrow,
+  .products-section .dots,
+  .cat-slider .products-arrows {
+    display: none;
+  }
+
+  .products-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0;
+    scrollbar-width: none;
+  }
+
+  .products-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .products-track {
+    transform: none !important;
+    gap: 16px;
+  }
+
+  .product-card {
+    flex: 0 0 calc((100% - 16px) / 2);
+    padding: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Marquee trang Giới thiệu chuyển sang lưới 3 cột tĩnh */
+  .partners-marquee {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 0 20px;
+  }
+
+  .partners-marquee__row,
+  .partners-marquee__track {
+    display: contents;
+    overflow: visible;
+    animation: none;
+    transform: none;
+  }
+
+  .partners-marquee .partner-card[aria-hidden="true"] {
+    display: none;
+  }
+
+  .partners-marquee .partner-card {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 190 / 76;
+  }
+
+  .partners-marquee .partner-card__img {
+    object-fit: contain;
+  }
+
+  /* Footer tablet */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
+  }
+
+  .footer__grid > .footer__col:first-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(2, 132, 199, 0.14);
+  }
+
+  .footer__grid > .footer__col:first-child .social-list {
+    margin-top: 0;
   }
 
   .cta-banner__title {
@@ -2397,8 +2462,107 @@ main,
 }
 
 @media (max-width: 640px) {
+  :root {
+    --section-py: 44px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
+    padding: 16px 16px 12px;
+  }
+
+  .section-heading {
+    font-size: 21px;
+  }
+
+  .header__inner {
+    height: 64px;
+    gap: 10px;
+  }
+
+  .header__logo-img {
+    height: 38px;
+    max-width: 145px;
+  }
+
+  .header__actions {
+    gap: 8px;
+  }
+
+  .lang-switcher {
+    gap: 6px;
+  }
+
+  .lang-switcher__img {
+    width: 24px;
+    height: 16px;
+  }
+
+  .mobile-menu__toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .about__grid {
+    gap: 20px;
+  }
+
+  .about__logo-img {
+    max-width: 200px;
+  }
+
+  .about__title {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .about__desc {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .stats-grid {
+    gap: 16px 20px;
+    margin-top: 24px;
+  }
+
+  .stat-item__value {
+    font-size: 25px;
+  }
+
+  .stat-item__label {
+    font-size: 13px;
+  }
+
+  /* Lưới 1 cột mobile */
+  .solutions-grid,
+  .news-grid,
+  .why-grid,
+  .category-grid,
+  .awards-grid,
+  .activities-grid,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card {
+    flex: 0 0 80%;
+  }
+
+  /* Lưới 2 cột mobile */
+  .partners-grid,
+  .partners-marquee,
   .timeline-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .partners-marquee {
+    gap: 10px;
+    padding: 0 16px;
   }
 
   .bento-grid {
@@ -2422,14 +2586,21 @@ main,
     aspect-ratio: 4 / 3;
   }
 
-  .partners-marquee .partner-card {
-    flex: 0 0 150px;
-    height: 64px;
+  .products-page {
+    padding-bottom: 52px;
   }
 
-  .awards-grid,
-  .activities-grid {
-    grid-template-columns: 1fr;
+  .category-tabs {
+    gap: 10px;
+  }
+
+  .category-tab {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .category-heading {
+    font-size: 22px;
   }
 
   .cta-banner {
@@ -2444,35 +2615,61 @@ main,
     padding: 12px 24px;
     font-size: 13px;
   }
+
+  .footer__grid {
+    gap: 24px;
+  }
+
+  .footer__grid > .footer__col:first-child {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .footer__logo-img {
+    height: 64px;
+  }
+
+  .footer__title {
+    font-size: 16px;
+  }
+
+  .info-list {
+    font-size: 14.5px;
+  }
+
+  .footer__copyright {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header::after,
+  .hero__img,
+  .cta-banner__btn,
+  .cta-banner__btn::before,
+  .cta-banner__btn::after,
+  .category-panel,
+  .partners-marquee__track {
+    animation: none !important;
+  }
+
+  .btn::before,
+  .product-card__media::after {
+    display: none;
+  }
+
+  .about__logo-img {
+    transition: none;
+  }
 }
 
 /* ==========================================================================
-   16. HIỆU ỨNG CÔNG NGHỆ / ROBOTICS (Thuần CSS, dùng chung 3 trang)
-   ========================================================================== */
-
-/* --- 16.1. Đường sáng quét mảnh chạy dọc mép dưới Header --- */
-.site-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(2, 132, 199, 0.25) 20%,
-    #00a8ff 45%,
-    #7dd3fc 50%,
-    #00a8ff 55%,
-    rgba(2, 132, 199, 0.25) 80%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: tech-header-scan 5s linear infinite;
-}
-
+     17. KEYFRAMES
+     ========================================================================== */
 @keyframes tech-header-scan {
   from {
     background-position: 200% 0;
@@ -2480,40 +2677,6 @@ main,
   to {
     background-position: -200% 0;
   }
-}
-
-/* Gạch chân xanh mượt cho menu */
-.nav-link {
-  position: relative;
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #00a8ff, var(--color-blue));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-dropdown__toggle::after {
-  bottom: 6px;
-}
-
-.nav-link:hover::after,
-.nav-link--active::after,
-.nav-dropdown:focus-within .nav-dropdown__toggle::after {
-  transform: scaleX(1);
-}
-
-/* --- 16.2. Hero: hiện êm & thu nhẹ khi mới mở trang --- */
-.hero__img {
-  animation: tech-hero-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes tech-hero-enter {
@@ -2527,78 +2690,24 @@ main,
   }
 }
 
-/* --- 16.3. Nút bấm: vệt sáng kính lướt ngang (GPU transform, không ảnh hưởng .cta-banner__btn) --- */
-.btn {
-  position: relative;
-  overflow: hidden;
+@keyframes tech-panel-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 55%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.4) 50%,
-    transparent 100%
-  );
-  transform: translateX(-160%) skewX(-22deg);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn--white::before {
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(14, 165, 233, 0.22) 50%,
-    transparent 100%
-  );
-}
-
-.btn:hover::before,
-.btn:focus-visible::before {
-  transform: translateX(300%) skewX(-22deg);
-}
-
-.btn__icon {
-  transition: transform 0.25s ease;
-}
-
-.btn:hover .btn__icon {
-  transform: translateX(3px);
-}
-
-/* Giữ nguyên mũi tên xoay lên/xuống của nút Xem thêm / Thu gọn trên products.html */
-.category-intro__btn:hover .category-intro__arrow {
-  transform: translateY(2px);
-}
-
-.category-intro:has(.intro-toggle:checked)
-  .category-intro__btn:hover
-  .category-intro__arrow {
-  transform: rotate(180deg) translateY(2px);
-}
-
-/* --- 16.4. Nút CTA neon (about.html): nhịp thở ánh sáng giữ nguyên tia trắng trên/dưới --- */
-.cta-banner__btn {
-  animation: tech-cta-breathe 3.2s ease-in-out infinite;
-}
-
-.cta-banner__btn::before,
-.cta-banner__btn::after {
-  animation: tech-flare-pulse 3.2s ease-in-out infinite;
-}
-
-.cta-banner__btn:hover,
-.cta-banner__btn:hover::before,
-.cta-banner__btn:hover::after {
-  animation-play-state: paused;
+@keyframes partner-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 8px));
+  }
 }
 
 @keyframes tech-cta-breathe {
@@ -2627,334 +2736,4 @@ main,
     opacity: 1;
     transform: translateX(-50%) scaleX(1.08);
   }
-}
-
-/* --- 16.5. Chỉ số năng lực (.stat-item): thanh cyan chạy dọc viền dưới --- */
-.stat-item {
-  position: relative;
-}
-
-.stat-item::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-blue), #38bdf8, transparent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.stat-item__value {
-  transition: color 0.25s ease;
-}
-
-.stat-item:hover::after {
-  transform: scaleX(1);
-}
-
-.stat-item:hover .stat-item__value {
-  color: var(--color-blue);
-}
-
-/* --- 16.6. Thẻ Giải pháp (.solution-card): zoom nền + chữ hiện theo nhịp --- */
-.solution-card {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease;
-}
-
-.solution-card__bg {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.solution-card__title,
-.solution-card__desc,
-.solution-card__overlay .btn {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.solution-card:hover .solution-card__bg,
-.solution-card:focus-within .solution-card__bg {
-  transform: scale(1.08);
-}
-
-.solution-card:hover .solution-card__title,
-.solution-card:focus-within .solution-card__title {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.04s;
-}
-
-.solution-card:hover .solution-card__desc,
-.solution-card:focus-within .solution-card__desc {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.09s;
-}
-
-.solution-card:hover .solution-card__overlay .btn,
-.solution-card:focus-within .solution-card__overlay .btn {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.14s;
-}
-
-/* --- 16.7. Thẻ Sản phẩm (.product-card): quét sáng kính + viền xanh công nghệ --- */
-.products-viewport {
-  padding: 12px 0 18px;
-}
-
-.product-card__media {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease;
-}
-
-/* Vệt sáng chéo quét qua mặt ảnh (không thêm padding, giữ nguyên full khung) */
-.product-card__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    120deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.35) 50%,
-    transparent 80%
-  );
-  transform: translateX(-120%);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.product-card:hover .product-card__media::after,
-.product-card:focus-within .product-card__media::after {
-  transform: translateX(120%);
-}
-
-.product-card:hover .product-card__media,
-.product-card:focus-within .product-card__media {
-  box-shadow: 0 0 0 1.5px rgba(14, 165, 233, 0.5),
-    0 12px 26px rgba(2, 132, 199, 0.18);
-}
-
-.products-arrow {
-  transition: background-color 0.2s ease, box-shadow 0.25s ease,
-    transform 0.2s ease;
-}
-
-.products-arrow:hover {
-  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.35),
-    0 6px 18px rgba(2, 132, 199, 0.22);
-}
-
-/* --- 16.8. Tab danh mục (products.html): chuyển mượt tại chỗ, không nhảy cuộn --- */
-.category-tab {
-  transition: background-color 0.25s ease, border-color 0.25s ease,
-    color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.category-tab:hover {
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.12);
-}
-
-.category-panel {
-  animation: tech-panel-fade 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes tech-panel-fade {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* --- 16.9. Thẻ Đối tác (.partner-card) --- */
-.partner-card {
-  transition: border-color 0.25s ease, box-shadow 0.25s ease,
-    transform 0.25s ease;
-}
-
-.partner-card:hover {
-  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.35),
-    0 8px 18px rgba(2, 132, 199, 0.12);
-}
-
-/* --- 16.10. Thẻ "Vì sao nên chọn" (.why-card): vạch đèn cyan bên cạnh trái --- */
-.why-card {
-  position: relative;
-  overflow: hidden;
-  transition: background-color 0.25s ease, border-color 0.25s ease,
-    box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.why-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: linear-gradient(180deg, #00a8ff, var(--color-blue));
-  transform: scaleY(0);
-  transform-origin: center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.why-card:hover::before,
-.why-card:has(input:checked)::before,
-.why-card.is-active::before {
-  transform: scaleY(1);
-}
-
-.why-card:hover {
-  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.12);
-}
-
-/* --- 16.11. Thẻ Tin tức & Hoạt động (giữ nguyên chỉ hiện mũi tên & đổi màu khi hover) --- */
-.news-card,
-.activity-card {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.news-card:hover,
-.activity-card:hover {
-  border-color: rgba(14, 165, 233, 0.35);
-  box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.2),
-    0 12px 26px rgba(2, 132, 199, 0.14);
-}
-
-.news-card:hover .news-card__arrow,
-.news-card:focus-within .news-card__arrow {
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25),
-    0 6px 16px rgba(2, 132, 199, 0.28);
-}
-
-/* --- 16.12. Timeline, Bento, Chứng nhận & Bản đồ (about.html) --- */
-.timeline-item__media {
-  position: relative;
-  transition: box-shadow 0.3s ease;
-}
-
-.timeline-item__desc {
-  position: relative;
-  padding-top: 8px;
-}
-
-.timeline-item__desc::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-blue), #38bdf8, transparent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.timeline-item:hover .timeline-item__media {
-  box-shadow: 0 0 0 2px var(--color-blue-sky),
-    0 10px 24px rgba(2, 132, 199, 0.2);
-}
-
-.timeline-item:hover .timeline-item__desc::before {
-  transform: scaleX(1);
-}
-
-.bento-item,
-.award-card {
-  transition: box-shadow 0.3s ease;
-}
-
-.bento-item__img,
-.award-card__img {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.bento-item:not(.bento-item--logo):hover,
-.award-card:hover {
-  box-shadow: 0 0 0 1.5px rgba(14, 165, 233, 0.4),
-    0 12px 26px rgba(2, 132, 199, 0.16);
-}
-
-.bento-item:hover .bento-item__img,
-.award-card:hover .award-card__img {
-  transform: scale(1.05);
-}
-
-.capability-map__img {
-  transition: filter 0.35s ease;
-}
-
-.capability-map__img:hover {
-  filter: drop-shadow(0 8px 20px rgba(2, 132, 199, 0.24));
-}
-
-/* --- 16.13. Footer: phản hồi hover mượt cho icon & liên kết --- */
-.social-list__link:hover {
-  filter: drop-shadow(0 4px 10px rgba(2, 132, 199, 0.35));
-}
-
-.info-list__link {
-  transition: color 0.2s ease, transform 0.2s ease;
-  display: inline-block;
-}
-
-.info-list__link:hover {
-  transform: translateX(2px);
-}
-
-/* --- 16.14. Chỉ nhấc thẻ trên thiết bị có chuột (tránh dính hover trên mobile) --- */
-@media (hover: hover) and (pointer: fine) {
-  .solution-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 0 1.5px rgba(14, 165, 233, 0.45),
-      0 14px 30px rgba(2, 132, 199, 0.24);
-  }
-
-  .product-card:hover .product-card__media {
-    transform: translateY(-3px);
-  }
-
-  .partner-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .why-card:hover {
-    transform: translateX(3px);
-  }
-}
-
-/* --- 16.15. Tôn trọng thiết lập giảm chuyển động của thiết bị --- */
-@media (prefers-reduced-motion: reduce) {
-  .site-header::after,
-  .hero__img,
-  .cta-banner__btn,
-  .cta-banner__btn::before,
-  .cta-banner__btn::after,
-  .category-panel {
-    animation: none !important;
-  }
-
-  .btn::before,
-  .product-card__media::after {
-    display: none;
-  }
-}
-
-#products {
-  background-color: var(--color-bg-alt);
-}
-
-#solutions {
-  background-color: var(--color-bg);
 }
