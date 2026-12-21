@@ -24,6 +24,53 @@
 /* ==========================================================================
    1. BIẾN TOÀN CỤC (Sửa ở đây để đổi đồng bộ cả 3 trang)
    ========================================================================== */
+
+/* ===== KHAI BÁO FONT LOCAL ===== */
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("assets/fonts/BeVietnamPro-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("assets/fonts/BeVietnamPro-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("assets/fonts/BeVietnamPro-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("assets/fonts/BeVietnamPro-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("assets/fonts/BeVietnamPro-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("assets/fonts/BeVietnamPro-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ===== ÁP DỤNG FONT CHO TOÀN TRANG ===== */
+
 :root {
   /* Màu thương hiệu */
   --color-blue: #0284c7;
@@ -43,6 +90,7 @@
   --color-bg-alt: #f8fcff;
   --color-border: #e2e8f0;
   --color-border-soft: #f1f5f9;
+  --color-text-heading: #0f172a;
 
   /* Font & kích thước */
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
@@ -56,6 +104,19 @@
   --radius-pill: 999px;
   --shadow-soft: 0 2px 12px rgba(15, 23, 42, 0.06);
   --shadow-card: 0 6px 22px rgba(2, 132, 199, 0.1);
+
+  --font-main: "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 /* ==========================================================================
@@ -112,7 +173,7 @@ button {
 
 ::selection {
   background: var(--color-blue);
-  color: #ffffff;
+  color: var(--color-bg);
 }
 
 /* Ẩn hoàn toàn radio/checkbox điều khiển tab & slider thuần CSS */
@@ -139,7 +200,7 @@ input[type="checkbox"].sr-only {
   top: 12px;
   z-index: 100;
   background: var(--color-blue);
-  color: #ffffff;
+  color: var(--color-bg);
   padding: 8px 16px;
   border-radius: var(--radius-sm);
   font-weight: 600;
@@ -251,7 +312,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   line-height: 1.3;
   text-transform: uppercase;
   letter-spacing: -0.01em;
-  color: #0f172a;
+  color: var(--color-text-heading);
   text-wrap: balance;
 }
 
@@ -322,7 +383,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     var(--color-blue-sky),
     var(--color-blue)
   );
-  color: #ffffff;
+  color: var(--color-bg);
   box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
 }
 
@@ -339,11 +400,11 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 
 .btn--outline:hover {
   background: var(--color-blue);
-  color: #ffffff;
+  color: var(--color-bg);
 }
 
 .btn--white {
-  background: #ffffff;
+  background: var(--color-bg);
   color: var(--color-blue);
   font-size: 12px;
   font-weight: 800;
@@ -370,7 +431,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   background-color: var(--color-blue);
-  color: #ffffff;
+  color: var(--color-bg);
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
@@ -546,7 +607,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   z-index: 50;
   width: 230px;
   padding: 8px;
-  background: #ffffff;
+  background: var(--color-bg);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
@@ -663,7 +724,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   right: 0;
   z-index: 50;
   padding: 12px 20px 20px;
-  background: #ffffff;
+  background: var(--color-bg);
   border-top: 1px solid var(--color-border-soft);
   box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
 }
@@ -745,7 +806,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   font-weight: 800;
   line-height: 1.35;
   text-transform: uppercase;
-  color: #0f172a;
+  color: var(--color-text-heading);
   text-wrap: balance;
 }
 
@@ -785,7 +846,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   font-size: 30px;
   font-weight: 800;
   line-height: 1.2;
-  color: #0f172a;
+  color: var(--color-text-heading);
   transition: color 0.25s ease;
 }
 
@@ -849,7 +910,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   justify-content: center;
   padding: 20px 18px;
   text-align: center;
-  color: #ffffff;
+  color: var(--color-bg);
   background: linear-gradient(
     180deg,
     rgba(0, 92, 170, 0.65) 0%,
@@ -1130,7 +1191,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   justify-content: center;
   height: 82px;
   padding: 14px 24px;
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   border: 1px solid #d6ecff;
   border-radius: 10px;
   overflow: hidden;
@@ -1179,7 +1240,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 .why-showcase {
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   box-shadow: var(--shadow-soft);
   transition: box-shadow 0.3s ease;
 }
@@ -1220,7 +1281,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   width: 100%;
   padding: 20px;
   text-align: left;
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-soft);
@@ -1283,7 +1344,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 }
 
 .why-card:hover .why-card__text {
-  color: #0f172a;
+  color: var(--color-text-heading);
 }
 
 /* ==========================================================================
@@ -1301,7 +1362,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   font-size: 24px;
   font-weight: 800;
   line-height: 1.3;
-  color: #0f172a;
+  color: var(--color-text-heading);
   text-wrap: balance;
 }
 
@@ -1332,7 +1393,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 .news-card {
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1375,7 +1436,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--color-bg);
   color: var(--color-blue);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   opacity: 0;
@@ -1412,7 +1473,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
-  color: #0f172a;
+  color: var(--color-text-heading);
   transition: color 0.2s ease;
 }
 
@@ -1598,7 +1659,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   padding: 16px 20px;
   text-align: center;
   font-size: 14px;
-  color: #ffffff;
+  color: var(--color-bg);
   background: linear-gradient(
     to right,
     var(--color-blue),
@@ -1672,7 +1733,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   padding: 13px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-soft);
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   font-size: 14.5px;
   font-weight: 600;
   text-transform: uppercase;
@@ -1948,7 +2009,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 .bento-item {
   border-radius: var(--radius-md);
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   transition: box-shadow 0.3s ease;
 }
 
@@ -2066,7 +2127,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   flex: 0 0 210px;
   height: 82px;
   padding: 12px 20px;
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   border: 1px solid #d6ecff;
   border-radius: 10px;
   box-shadow: none;
@@ -2147,7 +2208,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 .activity-card {
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -2190,7 +2251,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   font-size: 15px;
   font-weight: 700;
   line-height: 1.45;
-  color: #0f172a;
+  color: var(--color-text-heading);
   transition: color 0.2s ease;
 }
 
@@ -2265,7 +2326,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   padding: 68px 0;
   overflow: hidden;
   text-align: center;
-  color: #ffffff;
+  color: var(--color-bg);
   background-color: #062854;
 }
 
@@ -2328,7 +2389,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
       transparent 100%
     ),
     linear-gradient(180deg, #0068f0 0%, #004dc9 50%, #0062e8 100%);
-  color: #ffffff;
+  color: var(--color-bg);
   font-size: 16px;
   font-weight: 800;
   text-transform: uppercase;
@@ -2352,7 +2413,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   pointer-events: none;
   background: radial-gradient(
       ellipse 16px 4px at 50% 50%,
-      #ffffff 0%,
+      var(--color-bg) 0%,
       rgba(165, 243, 252, 0.95) 45%,
       transparent 100%
     ),
@@ -2590,7 +2651,7 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
 
 @media (max-width: 640px) {
   :root {
-    --section-py: 44px;
+    --section-py: 24px;
   }
 
   .container {
@@ -2652,8 +2713,12 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
   }
 
   .stats-grid {
-    gap: 16px 20px;
-    margin-top: 24px;
+    gap: 12px 16px;
+    margin-top: 16px;
+  }
+
+  .stat-item {
+    padding-bottom: 10px;
   }
 
   .stat-item__value {
@@ -2664,8 +2729,19 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     font-size: 13px;
   }
 
+  /* Ép sát 2 nền xanh nhạt (.about-overview) và trắng (.timeline-section) */
+  .about-overview {
+    padding-top: 12px;
+    padding-bottom: 18px;
+  }
+
+  .timeline-section {
+    padding-top: 18px;
+    padding-bottom: 24px;
+  }
+
   /* Lưới 1 cột mobile */
-  .solutions-grid,
+
   .news-grid,
   .why-grid,
   .category-grid,
@@ -2679,6 +2755,27 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     flex: 0 0 80%;
   }
 
+  #products {
+    padding-bottom: 18px;
+  }
+
+  .products-viewport {
+    padding: 4px 0 0;
+  }
+
+  .product-card__body {
+    margin-top: 8px;
+  }
+
+  .section:has(.partners-grid) {
+    padding-top: 18px;
+    padding-bottom: 24px;
+  }
+
+  .partners-grid {
+    margin-top: 16px;
+  }
+
   /* Lưới 2 cột mobile */
   .partners-grid,
   .partners-marquee,
@@ -2687,30 +2784,93 @@ main:has(.about-overview) > .container:has(> .breadcrumb) > .breadcrumb {
     gap: 12px;
   }
 
+  .timeline-grid {
+    margin-top: 16px;
+    gap: 16px 12px;
+  }
+
+  .timeline-item__year {
+    margin-bottom: 4px;
+    font-size: 18px;
+  }
+
+  .timeline-item__desc {
+    margin-top: 6px;
+  }
+
   .partners-marquee {
     gap: 10px;
     padding: 0 16px;
   }
+  /* Giải pháp: lưới 2 cột x 2 hàng giống Hình 2 */
+  .solutions-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
 
+  .solution-card {
+    border-radius: 10px;
+    aspect-ratio: 288 / 320;
+  }
+
+  /* Thu gọn lớp phủ xanh khi chạm vào thẻ trên màn nhỏ */
+  .solution-card__overlay {
+    padding: 12px 10px;
+  }
+
+  .solution-card__title {
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+
+  .solution-card__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 6px 0 10px;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .solution-card__overlay .btn {
+    padding: 6px 12px;
+    font-size: 10.5px;
+  }
+
+  /* Bento 3 cột trên mobile (tỉ lệ khớp Hình 1) */
   .bento-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows:
+      clamp(94px, 30vw, 175px)
+      clamp(62px, 20vw, 105px)
+      clamp(68px, 22vw, 130px);
     grid-template-areas:
-      "p1 p1"
-      "p2 p4"
-      "p3 logo"
-      "p5 p5";
+      "p1 p1 p2"
+      "p3 logo p4"
+      "p3 p5 p5";
+    gap: 8px;
+  }
+
+  .bento-item {
+    border-radius: 10px;
   }
 
   .bento-item--p1,
-  .bento-item--p5 {
-    aspect-ratio: 16 / 9;
-  }
-
   .bento-item--p2,
   .bento-item--p3,
-  .bento-item--p4 {
-    aspect-ratio: 4 / 3;
+  .bento-item--p4,
+  .bento-item--p5 {
+    aspect-ratio: auto;
+  }
+
+  .bento-item--logo {
+    padding: 4px;
+  }
+
+  .bento-item__logo {
+    max-width: 100%;
+    max-height: 100%;
   }
 
   .products-page {
